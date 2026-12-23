@@ -37,11 +37,7 @@ export const EVENTS = {
   ctaPlan: "cta-plan",
   ctaFlotante: "cta-flotante",
   formWhatsapp: "form-whatsapp",
-  formEmail: "form-email",
-  formEmailOk: "form-email-enviado",
-  formEmailError: "form-email-error",
   whatsappDirecto: "whatsapp-directo",
-  emailDirecto: "email-directo",
   cambioIdioma: "cambio-idioma",
   leeHastaPlanes: "lee-hasta-planes",
 } as const;

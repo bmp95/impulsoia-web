@@ -16,6 +16,9 @@ impulsoia.io-audit/
 # Assets originales pesados (no se despliegan)
 reference/
 
+# Diseño anterior (marino), guardado por si acaso; Tailwind también lo ignora así
+_backup-marino/
+
 # Sistema
 .DS_Store
 Thumbs.db

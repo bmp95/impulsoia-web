@@ -19,7 +19,6 @@ const MAP = {
   wrench: "wrench", // Herramienta a Medida
   check: "check",
   arrow: "arrow-right",
-  mail: "mail",
   users: "users-round", // «hablas siempre con la misma persona»
 };
 

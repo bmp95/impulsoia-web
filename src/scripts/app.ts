@@ -1,31 +1,35 @@
 /* Comportamiento de impulsoia.io — sin dependencias externas. */
 
-const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) =>
-  r.querySelector(s) as T | null;
-const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) =>
-  Array.from(r.querySelectorAll(s)) as T[];
-const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+import { $, $$, clamp, reduced, esText, setBilingual, slam } from "./util";
+import { initFondos, avanceParte } from "./fondos";
+
+// Con JS cargado, la hoja de estilos puede ocultar lo que luego se anima (el
+// rotulador de los titulares). Sin JS, todo se ve de entrada.
+document.documentElement.classList.add("js");
 
 /* ---------------- Idioma ---------------- */
 
-/** El texto espanol original de cada elemento, capturado antes de tocarlo. */
-const ES = new WeakMap<Element, string>();
+/**
+ * Atributos que tambien cambian de idioma. El espanol es el que viene escrito en
+ * el HTML y el ingles viaja al lado, en el `data-…-en` (ver lib/i18n.ts).
+ */
+const ATRIBUTOS = {
+  "data-ph-en": "placeholder",
+  "data-aria-en": "aria-label",
+  "data-href-en": "href",
+  "data-prefill-en": "data-prefill",
+} as const;
+const ES_ATR = new WeakMap<Element, Record<string, string>>();
 
-const esText = (el: Element) => {
-  let v = ES.get(el);
-  if (v === undefined) {
-    v = el.textContent ?? "";
-    ES.set(el, v);
-  }
-  return v;
-};
-
-/** Para textos que genera el JS: registra el espanol y pinta el idioma activo. */
-function setBilingual(el: Element, es: string, en: string) {
-  ES.set(el, es);
-  el.setAttribute("data-en", en);
-  el.textContent = document.documentElement.lang === "en" ? en : es;
+function traduceAtributos(lang: "es" | "en") {
+  Object.entries(ATRIBUTOS).forEach(([enIngles, atributo]) =>
+    $$(`[${enIngles}]`).forEach((el) => {
+      const originales = ES_ATR.get(el) ?? {};
+      originales[atributo] ??= el.getAttribute(atributo) ?? "";
+      ES_ATR.set(el, originales);
+      el.setAttribute(atributo, lang === "es" ? originales[atributo] : (el.getAttribute(enIngles) ?? ""));
+    }),
+  );
 }
 
 function applyLang(lang: "es" | "en") {
@@ -33,6 +37,8 @@ function applyLang(lang: "es" | "en") {
     const es = esText(el);
     el.textContent = lang === "es" ? es : (el.getAttribute("data-en") ?? es);
   });
+
+  traduceAtributos(lang);
 
   document.documentElement.lang = lang;
 
@@ -57,6 +63,12 @@ function initLang() {
   // pagina se volcaba a ingles ANTES de que Google tomara la instantanea que
   // indexa, incluido el lang del <html>. Un negocio local espanol se arriesgaba
   // a quedar indexado en ingles. La deteccion automatica no compensa ese riesgo.
+  //
+  // Las paginas de sector y ciudad solo existen en espanol y no llevan boton. Ahi
+  // no se toca nada: traducir el menu y dejar el resto en espanol era peor, y
+  // guardar «es» borraria el idioma que el visitante eligio en la portada.
+  if (!$("[data-lang-toggle]")) return;
+
   let lang: "es" | "en" = "es";
   try {
     const saved = localStorage.getItem("impulso-lang");
@@ -158,11 +170,11 @@ function initScrollChrome() {
     const y = scrollY;
 
     if (nav) {
+      // Papel opaco y un filete de tinta. Nada de cristal esmerilado: deja los
+      // enlaces ilegibles en cuanto pasa una banda oscura por debajo.
       const solid = y > 40;
-      nav.style.background = solid ? "rgb(8 11 20 / .72)" : "transparent";
-      nav.style.backdropFilter = solid ? "blur(18px) saturate(1.4)" : "none";
-      (nav.style as any).webkitBackdropFilter = solid ? "blur(18px) saturate(1.4)" : "none";
-      nav.style.borderBottomColor = solid ? "rgb(255 255 255 / .08)" : "transparent";
+      nav.style.background = solid ? "#f2efe8" : "transparent";
+      nav.style.borderBottomColor = solid ? "#16140f" : "transparent";
     }
 
     if (bar) {
@@ -191,8 +203,7 @@ function initFlow() {
           () => {
             const dot = $("[data-dot]", n);
             if (dot) {
-              dot.style.background = "var(--color-accent2)";
-              dot.style.boxShadow = "0 0 18px var(--color-accent2)";
+              dot.style.background = "var(--color-accent)";
             }
           },
           reduced ? 0 : i * 320,
@@ -205,25 +216,25 @@ function initFlow() {
   io.observe(wrap);
 }
 
-/* ---------------- Vídeo del chip, dirigido por el scroll ----------------
-   El vídeo va recortado (sin la marca de agua del generador), sin audio y con
-   un keyframe por segundo, así que `currentTime` responde al instante y no hace
-   falta extraer fotogramas a canvas como hacía la versión anterior.
-   Sólo se descarga cuando la sección está a una pantalla de distancia. */
+/* ---------------- El parte que se rellena solo, dirigido por el scroll ----------
+   El scroll rellena un parte de trabajo: cero bytes que descargar, y lo que se
+   ve es lo que entregamos.
 
-function initChipVideo() {
+   Los atributos `data-chip-*` se conservan para no renombrarlos en cuatro
+   plantillas; lo que hay detrás ya no es un vídeo. */
+
+function initParteScroll() {
   const track = $("[data-chip-track]");
-  const video = $<HTMLVideoElement>("[data-chip-video]");
-  if (!track || !video) return;
+  if (!track) return;
 
   const bar = $("[data-chip-bar]");
   const pct = $("[data-chip-pct]");
   const status = $("[data-chip-status]");
   const steps = $$("[data-chip-step]");
+  const rows = $$("[data-parte-row]");
 
   let progress = 0;
   let shown = 0;
-  let ready = false;
   let raf = 0;
 
   const readProgress = () => {
@@ -239,16 +250,15 @@ function initChipVideo() {
     if (pct) pct.textContent = `${v}%`;
 
     if (status) {
-      const lang = document.documentElement.lang === "en" ? "en" : "es";
       const label =
         v < 5
-          ? { es: "En reposo", en: "Idle" }
-          : v < 45
-            ? { es: "Conectando…", en: "Connecting…" }
-            : v < 80
-              ? { es: "Aprendiendo…", en: "Learning…" }
+          ? { es: "Sin empezar", en: "Not started" }
+          : v < 40
+            ? { es: "Aprendiendo…", en: "Learning…" }
+            : v < 65
+              ? { es: "Cogiendo el tono…", en: "Getting the tone…" }
               : v < 99
-                ? { es: "Automatizando…", en: "Automating…" }
+                ? { es: "Probando…", en: "Testing…" }
                 : { es: "Operativa", en: "Live" };
       setBilingual(status, label.es, label.en);
     }
@@ -256,57 +266,50 @@ function initChipVideo() {
     steps.forEach((s) => {
       const at = parseFloat(s.getAttribute("data-chip-step") || "0");
       const on = shown >= at;
-      s.style.borderColor = on ? "rgb(59 130 246 / .55)" : "rgb(255 255 255 / .12)";
-      s.style.color = on ? "var(--color-ink)" : "var(--color-muted)";
-      s.style.background = on ? "rgb(59 130 246 / .12)" : "transparent";
+      s.style.borderColor = on ? "#16140f" : "#d5cebf";
+      s.style.color = on ? "#16140f" : "#6b6456";
+      s.style.background = on ? "#fbf9f4" : "transparent";
     });
-  };
 
-  const seek = () => {
-    if (!ready || video.seeking) return;
-    const d = video.duration;
-    if (!d || !isFinite(d)) return;
-    const target = shown * (d - 0.06);
-    if (Math.abs(video.currentTime - target) > 0.02) video.currentTime = target;
+    // Las líneas del parte se van escribiendo, cada una en su punto
+    rows.forEach((r) => {
+      const at = parseFloat(r.getAttribute("data-parte-row") || "0");
+      const on = shown >= at;
+      r.style.opacity = on ? "1" : "0.22";
+      const mark = r.querySelector("[data-parte-mark]") as HTMLElement | null;
+      if (mark) {
+        mark.style.background = on ? "#c23a09" : "transparent";
+        mark.style.color = on ? "#fff6ee" : "transparent";
+        mark.classList.toggle("on", on);
+      }
+    });
+
+    // El mismo recorrido imprime la red del fondo
+    avanceParte(shown);
+
+    // Al llegar al final cae el sello. Si se vuelve hacia arriba, se levanta.
+    const stamp = $("[data-chip-stamp]");
+    if (stamp) {
+      if (v >= 99) slam(stamp, $("[data-chip-paper]"));
+      else if (v < 60) stamp.classList.remove("slam");
+    }
   };
 
   const loop = () => {
     shown += (progress - shown) * 0.12;
     if (Math.abs(progress - shown) < 0.0005) shown = progress;
-    seek();
     paintUi();
     raf = requestAnimationFrame(loop);
   };
 
-  const load = () => {
-    if (video.dataset.loaded) return;
-    video.dataset.loaded = "1";
-
-    const poster = video.dataset.poster;
-    if (poster) video.poster = poster;
-
-    // Con movimiento reducido nos quedamos en el póster: nada de reproducir ni buscar
-    if (reduced) {
-      video.classList.remove("opacity-0");
-      return;
-    }
-
-    video.src = video.dataset.src || "";
-    video.load();
-
-    video.addEventListener(
-      "loadeddata",
-      () => {
-        ready = true;
-        video.classList.remove("opacity-0");
-        // Safari/iOS no permiten fijar currentTime hasta que el vídeo se ha
-        // reproducido una vez; este play/pause silencioso lo desbloquea.
-        const p = video.play();
-        if (p && typeof p.then === "function") p.then(() => video.pause()).catch(() => {});
-      },
-      { once: true },
-    );
-  };
+  // Con movimiento reducido el parte se enseña relleno y quieto. Dejarlo a
+  // medias sería peor que no animarlo: habría líneas al 22 % de opacidad que
+  // nadie podría leer.
+  if (reduced) {
+    shown = 1;
+    paintUi();
+    return;
+  }
 
   readProgress();
   shown = progress;
@@ -314,18 +317,6 @@ function initChipVideo() {
 
   addEventListener("scroll", readProgress, { passive: true });
   addEventListener("resize", readProgress);
-
-  // Descarga anticipada: una pantalla antes de llegar
-  const pre = new IntersectionObserver(
-    (entries) => {
-      if (entries.some((e) => e.isIntersecting)) {
-        load();
-        pre.disconnect();
-      }
-    },
-    { rootMargin: "100% 0px" },
-  );
-  pre.observe(track);
 
   // Sólo animar mientras la sección esté a la vista
   const io = new IntersectionObserver((entries) => {
@@ -348,15 +339,12 @@ function initForm() {
 
   const hint = $("[data-f-hint]");
   const phone = form.dataset.phone || "";
-  const key = form.dataset.key || "";
   const lang = () => (document.documentElement.lang === "en" ? "en" : "es");
 
   const T = {
-    sending: { es: "Enviando…", en: "Sending…" },
-    sent: { es: "¡Recibido! Te respondemos hoy mismo.", en: "Got it! We'll reply today." },
-    error: {
-      es: "No se pudo enviar. Escríbenos por WhatsApp y lo vemos.",
-      en: "Couldn't send. Message us on WhatsApp instead.",
+    whatsapp: {
+      es: "Te abrimos WhatsApp con el mensaje escrito. Solo falta darle a enviar.",
+      en: "WhatsApp is opening with your message ready. Just hit send.",
     },
     needName: {
       es: "Dinos al menos tu nombre para poder responderte.",
@@ -377,14 +365,18 @@ function initForm() {
     msg: ($("[data-f-msg]", form) as HTMLTextAreaElement)?.value.trim() || "",
   });
 
+  // El mensaje que dejan escrito los botones ya saluda: «Hola, soy Ana. Hola, quiero…»
+  const sinSaludo = (m: string) =>
+    m.replace(/^(?:hola|hi)[,.!]?\s+(\S)/i, (_, letra: string) => letra.toUpperCase());
+
   const compose = (d: ReturnType<typeof read>) =>
     lang() === "en"
       ? `Hi, I'm ${d.name}.${d.business ? ` Business: ${d.business}.` : ""}${
           d.phone ? ` Phone: ${d.phone}.` : ""
-        }${d.msg ? ` ${d.msg}` : ""}`
+        }${d.msg ? ` ${sinSaludo(d.msg)}` : ""}`
       : `Hola, soy ${d.name}.${d.business ? ` Negocio: ${d.business}.` : ""}${
           d.phone ? ` Teléfono: ${d.phone}.` : ""
-        }${d.msg ? ` ${d.msg}` : ""}`;
+        }${d.msg ? ` ${sinSaludo(d.msg)}` : ""}`;
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -394,46 +386,15 @@ function initForm() {
       return;
     }
     track("form-whatsapp");
+    say(T.whatsapp);
+    slam($("[data-stamp-sent]", form), form);
     open(`https://wa.me/${phone}?text=${encodeURIComponent(compose(d))}`, "_blank", "noopener");
-  });
-
-  $("[data-email-btn]", form)?.addEventListener("click", async () => {
-    const d = read();
-    if (!d.name) {
-      say(T.needName, "var(--color-warn)");
-      return;
-    }
-    track("form-email");
-    say(T.sending);
-    try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: key,
-          subject: `Nuevo contacto web — ${d.name}`,
-          from_name: "impulsoia.io",
-          nombre: d.name,
-          negocio: d.business,
-          telefono: d.phone,
-          mensaje: d.msg,
-        }),
-      });
-      if (!res.ok) throw new Error(String(res.status));
-      track("form-email-enviado");
-      say(T.sent, "var(--color-accent3)");
-      form.reset();
-    } catch {
-      track("form-email-error");
-      say(T.error, "var(--color-warn)");
-    }
   });
 }
 
 /* ---------------- CTAs que llevan al formulario ya rellenado ----------------
    Los botones de accion (Radiografia, planes) no van directos a wa.me: llevan al
-   formulario, para que quede registro del lead aunque no llegue a enviar nada y
-   para que llegue diciendo que venia buscando. */
+   formulario, para que el mensaje salga con el nombre, el negocio y lo que busca. */
 
 function initPrefill() {
   const msg = $<HTMLTextAreaElement>("[data-f-msg]");
@@ -445,8 +406,8 @@ function initPrefill() {
       msg.value = el.getAttribute("data-prefill") || "";
 
       // Destello breve para que se vea que el formulario ya trae contexto
-      msg.style.borderColor = "var(--color-accent2)";
-      msg.style.boxShadow = "0 0 0 3px rgb(6 214 245 / .18)";
+      msg.style.borderColor = "var(--color-accent)";
+      msg.style.boxShadow = "0 0 0 3px rgb(194 58 9 / .18)";
       setTimeout(() => {
         msg.style.borderColor = "";
         msg.style.boxShadow = "";
@@ -467,12 +428,16 @@ function initFab() {
   if (!fab) return;
 
   // Se esconde donde ya hay llamadas a la accion propias: en los planes (tres
-  // botones) y en el formulario. Si no, en movil tapa el boton de un plan.
-  const zones = ["#planes", "#contacto"].map((s) => $(s)).filter(Boolean) as HTMLElement[];
+  // botones) y en el formulario. Si no, en movil tapa el boton de un plan. Y en
+  // la escena de la IA, donde tapaba el sello con el que termina.
+  const zones = ["#planes", "#contacto", "#inteligencia"].map((s) => $(s)).filter(Boolean) as HTMLElement[];
   const covered = new Set<Element>();
+  const hero = $("[data-portada], [data-sector]");
 
   const sync = () => {
-    const pastHero = scrollY > innerHeight * 0.75;
+    // Por el final de la portada y no por el scroll: en móvil es más larga que
+    // la pantalla y el botón caía encima del resguardo
+    const pastHero = hero ? hero.getBoundingClientRect().bottom < innerHeight * 0.45 : scrollY > innerHeight * 0.75;
     fab.classList.toggle("show", pastHero && covered.size === 0);
   };
 
@@ -490,15 +455,6 @@ function initFab() {
   addEventListener("scroll", sync, { passive: true });
   addEventListener("resize", sync);
   sync();
-
-  // El aria-label tambien cambia de idioma
-  const applyAria = () =>
-    fab.setAttribute(
-      "aria-label",
-      fab.getAttribute(document.documentElement.lang === "en" ? "data-aria-en" : "data-aria-es") || "",
-    );
-  applyAria();
-  $("[data-lang-toggle]")?.addEventListener("click", () => setTimeout(applyAria, 0));
 }
 
 /* ---------------- Medicion ----------------
@@ -552,7 +508,8 @@ function initTracking() {
   }
 
   $("[data-lang-toggle]")?.addEventListener("click", () =>
-    track("cambio-idioma", { a: document.documentElement.lang === "es" ? "en" : "es" }),
+    // initLang escucha antes: aquí el idioma ya ha cambiado
+    track("cambio-idioma", { a: document.documentElement.lang }),
   );
 }
 
@@ -573,6 +530,260 @@ function initPrivacyLink() {
 
 /* ---------------- Arranque ---------------- */
 
+/* =====================================================================
+   TINTA — los efectos. Misma regla que en el CSS: solo se mueve lo que se
+   movería sobre papel. Y con movimiento reducido, todo aparece ya en su
+   estado final, sin pasos intermedios.
+   ===================================================================== */
+
+/** Rotulador: la frase acentuada de cada titular se descubre al entrar en pantalla.
+ *
+ *  Dos caminos. En el hero la frase va sola en su linea y se recorta ella misma.
+ *  En el resto se recorta el BLOQUE que la contiene (h2, div, enlace), porque
+ *  Chrome recorta las frases en linea solo por su primer fragmento y, si saltan
+ *  de linea, la segunda desaparece. */
+function initInk() {
+  const els = $$(".gradtext");
+  if (!els.length) return;
+  const BLOQUE = "h1,h2,h3,h4,p,div,a,figure,li";
+
+  const inline = els.filter((el) => el.parentElement?.classList.contains("line-in"));
+  const bloques = new Set<HTMLElement>();
+  els.forEach((el) => {
+    if (inline.includes(el)) return;
+    const b = (el.matches(BLOQUE) ? el : el.closest(BLOQUE)) as HTMLElement | null;
+    if (b) bloques.add(b);
+  });
+
+  if (reduced || !("IntersectionObserver" in window)) {
+    inline.forEach((el) => el.classList.add("ink-in"));
+    bloques.forEach((b) => b.classList.add("ink-block", "ink-in"));
+    return;
+  }
+
+  const barrer = (b: HTMLElement) => {
+    b.classList.add("ink-block");
+    void b.offsetWidth; // que el recorte a cero se aplique antes de soltarlo
+    b.classList.add("ink-in");
+  };
+
+  // Se observa al PADRE, no al elemento recortado: con anchura cero nunca
+  // llegaria a "intersecar" y el observador no dispararia jamas.
+  const porPadre = new Map<Element, HTMLElement[]>();
+  const vigilar = (el: HTMLElement) => {
+    const p = el.parentElement ?? el;
+    porPadre.set(p, [...(porPadre.get(p) ?? []), el]);
+  };
+  const io = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        porPadre.get(e.target)?.forEach((el) => {
+          if (el.classList.contains("gradtext") && !el.classList.contains("ink-block")) el.classList.add("ink-in");
+          else barrer(el);
+        });
+        io.unobserve(e.target);
+      }),
+    { threshold: 0.2 },
+  );
+
+  inline.forEach(vigilar);
+  bloques.forEach((b) => {
+    if (b.classList.contains("reveal")) {
+      // El bloque aparece con .reveal: se barre justo cuando le llega el .in,
+      // en el mismo fotograma, asi nunca se ve el texto entero antes de tiempo.
+      if (b.classList.contains("in")) return barrer(b);
+      const mo = new MutationObserver(() => {
+        if (b.classList.contains("in")) {
+          mo.disconnect();
+          barrer(b);
+        }
+      });
+      mo.observe(b, { attributes: true, attributeFilter: ["class"] });
+    } else {
+      // Sin .reveal el bloque ya se ve: se recorta desde el principio y se
+      // suelta cuando entra en pantalla.
+      b.classList.add("ink-block");
+      vigilar(b);
+    }
+  });
+  porPadre.forEach((_, p) => io.observe(p));
+}
+
+/** El número del parte, enorme y en hueco detrás de cada sección, con algo de paralaje. */
+function initSecNums() {
+  if (innerWidth < 760) return; // en móvil solo estorbaría
+  const nums: { sec: HTMLElement; n: HTMLElement }[] = [];
+
+  $$("section").forEach((sec) => {
+    if (sec.querySelector("[data-chip-track]")) return;
+    const m = sec.querySelector(".eyebrow")?.textContent?.trim().match(/^(\d\d)/);
+    if (!m) return;
+    const wrap = document.createElement("div");
+    wrap.className = "secnum-wrap";
+    wrap.setAttribute("aria-hidden", "true");
+    const n = document.createElement("span");
+    n.className = "secnum";
+    n.textContent = m[1];
+    wrap.appendChild(n);
+    sec.classList.add("has-secnum");
+    sec.prepend(wrap);
+    nums.push({ sec, n });
+  });
+  if (!nums.length || reduced) return;
+
+  let raf = 0;
+  const tick = () => {
+    raf = 0;
+    nums.forEach(({ sec, n }) => {
+      const r = sec.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+      n.style.transform = `translateY(${(p * -110).toFixed(1)}px)`;
+    });
+  };
+  addEventListener(
+    "scroll",
+    () => {
+      if (!raf) raf = requestAnimationFrame(tick);
+    },
+    { passive: true },
+  );
+  tick();
+}
+
+/** Odómetro: cada cifra gira hasta su número cuando entra en pantalla. */
+function initOdometers() {
+  const els = $$("[data-odo]");
+  if (!els.length || reduced || !("IntersectionObserver" in window)) return;
+
+  const build = (el: HTMLElement) => {
+    const text = el.textContent?.trim() ?? "";
+    el.textContent = "";
+    const sr = document.createElement("span");
+    sr.className = "visually-hidden";
+    sr.textContent = text;
+    el.appendChild(sr);
+    [...text].forEach((ch, idx) => {
+      const s = document.createElement("span");
+      s.setAttribute("aria-hidden", "true");
+      if (/\d/.test(ch)) {
+        s.className = "odo";
+        const strip = document.createElement("span");
+        strip.className = "odo-strip";
+        strip.style.setProperty("--odo-d", `${idx * 70}ms`);
+        strip.dataset.to = ch;
+        for (let n = 0; n <= 9; n++) {
+          const d = document.createElement("span");
+          d.textContent = String(n);
+          strip.appendChild(d);
+        }
+        s.appendChild(strip);
+      } else {
+        s.textContent = ch;
+      }
+      el.appendChild(s);
+    });
+  };
+  const roll = (el: HTMLElement) =>
+    $$<HTMLElement>(".odo-strip", el).forEach((s) => (s.style.transform = `translateY(-${s.dataset.to}em)`));
+
+  els.forEach(build);
+  // Mismo motivo que en initInk: algunas cifras van dentro de una frase
+  // recortada por el rotulador, asi que se observa al padre.
+  const porPadre = new Map<Element, HTMLElement[]>();
+  els.forEach((el) => {
+    const p = el.parentElement ?? el;
+    porPadre.set(p, [...(porPadre.get(p) ?? []), el]);
+  });
+  const io = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          porPadre.get(e.target)?.forEach(roll);
+          io.unobserve(e.target);
+        }
+      }),
+    { threshold: 0.4 },
+  );
+  porPadre.forEach((_, p) => io.observe(p));
+}
+
+/** La cuenta: dos deslizadores y una multiplicación a la vista. Ninguna cifra es nuestra. */
+function initCuenta() {
+  const root = $("[data-cuenta]")?.closest("section") as HTMLElement | null;
+  if (!root) return;
+  const llamadas = $<HTMLInputElement>("[data-c-llamadas]", root);
+  const ticket = $<HTMLInputElement>("[data-c-ticket]", root);
+  if (!llamadas || !ticket) return;
+
+  const outs = (k: string) => $$<HTMLElement>(`[data-c-out-${k}]`, root);
+  // Separador de miles siempre, tambien en 1.300: el formato es-ES del navegador
+  // lo omite en las cifras de cuatro digitos y en un mismo impreso quedaba raro.
+  const fmt = (n: number) =>
+    String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, document.documentElement.lang === "en" ? "," : ".");
+
+  // Los importes grandes se acercan al valor nuevo en vez de saltar
+  const shown = { mes: 0, anio: 0 };
+  const target = { mes: 0, anio: 0 };
+  let raf = 0;
+  const tween = () => {
+    raf = 0;
+    let busy = false;
+    (["mes", "anio"] as const).forEach((k) => {
+      const d = target[k] - shown[k];
+      if (Math.abs(d) < 1) shown[k] = target[k];
+      else {
+        shown[k] += d * 0.22;
+        busy = true;
+      }
+      outs(k).forEach((o) => (o.textContent = `${fmt(Math.round(shown[k]))} €`));
+    });
+    if (busy) raf = requestAnimationFrame(tween);
+  };
+
+  const paint = () => {
+    const l = +llamadas.value;
+    const t = +ticket.value;
+    const clientes = (l * 52) / 12; // mensajes por semana -> clientes al mes
+    target.mes = clientes * t;
+    target.anio = target.mes * 12;
+    outs("llamadas").forEach((o) => (o.textContent = String(l)));
+    outs("ticket").forEach((o) => (o.textContent = `${fmt(t)} €`));
+    outs("clientes").forEach((o) => (o.textContent = fmt(Math.round(clientes))));
+    if (reduced) {
+      shown.mes = target.mes;
+      shown.anio = target.anio;
+      tween();
+    } else if (!raf) raf = requestAnimationFrame(tween);
+  };
+
+  llamadas.addEventListener("input", paint);
+  ticket.addEventListener("input", paint);
+  new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  paint();
+
+  // El sello cae cuando el impreso entra en pantalla
+  const stamp = $("[data-c-stamp]", root);
+  const paper = $("[data-c-paper]", root);
+  if (!stamp) return;
+  if (reduced || !("IntersectionObserver" in window)) {
+    slam(stamp);
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          setTimeout(() => slam(stamp, paper), 500);
+          io.disconnect();
+        }
+      }),
+    { threshold: 0.5 },
+  );
+  io.observe(paper ?? stamp);
+}
+
 function boot() {
   initLang();
   initMenu();
@@ -581,7 +792,12 @@ function boot() {
   initTilt();
   initScrollChrome();
   initFlow();
-  initChipVideo();
+  initFondos();
+  initParteScroll();
+  initInk();
+  initSecNums();
+  initOdometers();
+  initCuenta();
   initForm();
   initPrefill();
   initFab();

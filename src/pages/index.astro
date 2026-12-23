@@ -2,11 +2,13 @@
 import "../styles/global.css";
 import { meta, faq, BRAND, services, plans } from "../data/content";
 import { analytics } from "../data/analytics";
+import { ta } from "../lib/i18n";
 
 import Nav from "../components/Nav.astro";
 import Hero from "../components/Hero.astro";
 import Services from "../components/Services.astro";
 import Intelligence from "../components/Intelligence.astro";
+import Cuenta from "../components/Cuenta.astro";
 import Process from "../components/Process.astro";
 import Closeness from "../components/Closeness.astro";
 import Flow from "../components/Flow.astro";
@@ -20,9 +22,9 @@ import FloatingCta from "../components/FloatingCta.astro";
 // El schema se genera del MISMO content.ts que pinta la página, así nunca se
 // desincroniza: si cambias un precio arriba, el dato estructurado cambia solo.
 //
-// Deliberadamente NO se emite Review ni AggregateRating: los testimonios de la
-// web son ilustrativos, no clientes verificables, y marcarlos como reseñas
-// reales sería marcado engañoso — motivo de acción manual por parte de Google.
+// Deliberadamente NO se emite Review ni AggregateRating: las escenas de
+// «Ejemplos» son simulaciones, y marcarlas como reseñas de clientes sería
+// marcado engañoso, motivo de acción manual por parte de Google.
 
 const eur = (n: number) => ({
   "@type": "Offer",
@@ -50,7 +52,7 @@ const catalogo = {
       "@type": "Offer",
       ...eur(p.setupNum),
       name: `Paquete ${p.name.es}`,
-      description: `${p.tagline.es} Cuota mensual: ${p.monthlyNum} €.`,
+      description: `${p.tagline.es} Mensualidad de ${p.monthlyNum} €. Precios sin IVA.`,
       itemOffered: {
         "@type": "Service",
         name: `Paquete ${p.name.es}`,
@@ -69,11 +71,10 @@ const schema = {
       "@id": `${BRAND.site}#negocio`,
       name: BRAND.name,
       url: BRAND.site,
-      logo: `${BRAND.site}og-image.png`,
-      image: `${BRAND.site}og-image.png`,
+      logo: `${BRAND.site}og-image-v2.png`,
+      image: `${BRAND.site}og-image-v2.png`,
       description:
-        "Implantación de inteligencia artificial en pequeños negocios que ya funcionan: asistente de WhatsApp 24/7, webs comerciales, automatizaciones y captación de clientes.",
-      email: BRAND.email,
+        "Instalación de inteligencia artificial en pequeños negocios que ya funcionan: un asistente que contesta el WhatsApp a cualquier hora, páginas web y herramientas a medida.",
       telephone: `+${BRAND.phone}`,
       priceRange: "€€",
       currenciesAccepted: "EUR",
@@ -95,7 +96,6 @@ const schema = {
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer service",
-        email: BRAND.email,
         telephone: `+${BRAND.phone}`,
         availableLanguage: ["es", "en"],
       },
@@ -121,8 +121,7 @@ const schema = {
 };
 
 const fonts = [
-  "/fonts/schibsted-latin.woff2",
-  "/fonts/instrument.woff2",
+  "/fonts/archivo-latin.woff2",
   "/fonts/plexmono.woff2",
 ];
 ---
@@ -140,25 +139,26 @@ const fonts = [
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href={BRAND.site} />
 
-    <!-- Solo SVG (0,4 KB). El PNG se queda para el icono de inicio de iOS,
-         que no lo descarga nadie mas. Con `alternate icon` Chrome bajaba los dos. -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/favicon.png" />
-    <meta name="theme-color" content="#080b14" />
+    {/* Solo SVG (0,4 KB). El PNG se queda para el icono de inicio de iOS,
+         que no lo descarga nadie mas. Con `alternate icon` Chrome bajaba los dos. */}
+    <script is:inline>document.documentElement.classList.add("js");</script>
+    <link rel="icon" type="image/svg+xml" href="/favicon-v2.svg" />
+    <link rel="apple-touch-icon" href="/favicon-v2.png" />
+    <meta name="theme-color" content="#f2efe8" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={BRAND.name} />
     <meta property="og:title" content={meta.ogTitle} />
     <meta property="og:description" content={meta.ogDescription} />
     <meta property="og:url" content={BRAND.site} />
-    <meta property="og:image" content={`${BRAND.site}og-image.png`} />
+    <meta property="og:image" content={`${BRAND.site}og-image-v2.png`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="es_ES" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={meta.ogTitle} />
     <meta name="twitter:description" content={meta.ogDescription} />
-    <meta name="twitter:image" content={`${BRAND.site}og-image.png`} />
+    <meta name="twitter:image" content={`${BRAND.site}og-image-v2.png`} />
 
     {fonts.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
 
@@ -181,9 +181,9 @@ const fonts = [
   </head>
 
   <body id="top">
-    <a href="#contenido" class="skip-link">Saltar al contenido</a>
+    <a href="#contenido" class="skip-link" {...ta({ es: "Saltar al contenido", en: "Skip to content" })}>Saltar al contenido</a>
 
-    <div class="aurora" aria-hidden="true"><div class="aurora-glow"></div></div>
+    <div class="aurora" aria-hidden="true"><canvas data-filigrana class="prensa"></canvas></div>
     <div class="grain" aria-hidden="true"></div>
     <div data-progress class="progress" aria-hidden="true"></div>
 
@@ -193,6 +193,7 @@ const fonts = [
       <Hero />
       <Services />
       <Intelligence />
+      <Cuenta />
       <Process />
       <Closeness />
       <Flow />

@@ -24,9 +24,9 @@ import Icon from "./Icon.astro";
             >
               <span
                 data-dot
-                class="mb-4 block h-2.5 w-2.5 rounded-full bg-white/25 transition-all duration-500"
+                class="mb-4 block h-2.5 w-2.5 rounded-none bg-ink/25 transition-all duration-500"
               />
-              <div class="mb-2 font-mono text-[11.5px] tracking-[0.1em] text-accent2">{n.n}</div>
+              <div class="mb-2 font-mono text-[11.5px] tracking-[0.1em] text-accent">{n.n}</div>
               <h3 class="display text-[21px]" {...ta(n.title)}>
                 {n.title.es}
               </h3>
@@ -47,13 +47,14 @@ import Icon from "./Icon.astro";
     <div class="mt-14 grid gap-4 sm:grid-cols-3">
       {
         flow.stats.map((s, i) => (
-          <div class="glass spot reveal p-8 text-center" style={`--d:${i * 100}ms`}>
+          <div class="glass spot reveal @container p-8 text-center sm:p-5 lg:p-8" style={`--d:${i * 100}ms`}>
+            {/* 16.6cqi: «segundos» mide 5,8 veces su letra. Sin ese tope se corta */}
             <div
               class:list={[
-                "display gradtext text-[clamp(40px,4.4vw,56px)] leading-none",
+                "display gradtext text-[min(clamp(40px,4.4vw,56px),16.6cqi)] leading-none",
                 s.italic ? "" : "not-italic",
               ]}
-              {...ta(s.big)}
+              data-odo {...ta(s.big)}
             >
               {s.big.es}
             </div>

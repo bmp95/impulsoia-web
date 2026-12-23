@@ -1,8 +1,8 @@
 # ⚡ impulsoia.io
 
-**A commercial site built to load in 102 KB, with no cookies and no server behind it.**
+**A commercial site built to load in 96 KB, with no cookies and no server behind it.**
 
-*Web comercial construida para cargar en 102 KB, sin cookies y sin un solo servidor detrás.*
+*Web comercial construida para cargar en 96 KB, sin cookies y sin un solo servidor detrás.*
 
 ![Astro](https://img.shields.io/badge/Astro-5-BC52EE?logo=astro&logoColor=white)
 ![Tailwind](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white)
@@ -27,10 +27,10 @@ arrive through.
 
 | Decision | Why |
 |---|---|
-| 🪶 **102 KB first load** | The background video gets no `src` until its section is one screen away — first visit weighs the same with or without it |
-| 🔤 **Local, subsetted fonts** | Zero Google Fonts calls. Display faces are cut down to the 146 characters actually used (56.5 KB → 29.1 KB); the form face is left whole, since it has to render any name someone types |
+| 🪶 **96 KB first load** | The animated backgrounds are not a video: the visitor's GPU draws them from a few KB of code, and each scene opens when its section is one screen away |
+| 🔤 **Local, subsetted fonts** | Zero Google Fonts calls. The label face is cut down to the 142 characters actually used (14.4 KB → 6.3 KB); the form face is left whole, since it has to render any name someone types |
 | 🍪 **No cookies, no banner** | The chosen analytics uses no cookies, so no consent prompt is needed and the privacy policy tells the truth |
-| 🎬 **Re-encoded video** | The source had a watermark, a useless audio track and **one keyframe across 240 frames**. Re-encoded to 1 keyframe/second so scroll can drive `currentTime` smoothly |
+| 🖨️ **Real-time 3D backgrounds** | A WebGL2 "press" computes each object and prints it in two inks at the screen's exact resolution. It lowers its own quality on slow devices, stops off-screen and has a pause button |
 | 🌍 **Bilingual without duplicated HTML** | Spanish is the element's own content, English rides in `data-en`; previously every string was written twice |
 | ♿ **`prefers-reduced-motion`** | Honoured across every animation |
 
@@ -62,10 +62,10 @@ llegan los clientes.
 
 | Decisión | Por qué |
 |---|---|
-| 🪶 **102 KB en la primera carga** | El vídeo de fondo no recibe `src` hasta que su sección está a una pantalla de distancia: con vídeo o sin él, la primera visita pesa lo mismo |
-| 🔤 **Fuentes locales y recortadas** | Cero llamadas a Google Fonts. Las tipografías decorativas se recortan a los 146 caracteres que realmente usan (56,5 KB → 29,1 KB); la del formulario se deja completa, porque tiene que poder escribir cualquier nombre |
+| 🪶 **96 KB en la primera carga** | Los fondos animados no son un vídeo: los dibuja la gráfica del visitante a partir de unos pocos KB de código, y cada escena se abre cuando su sección está a una pantalla de distancia |
+| 🔤 **Fuentes locales y recortadas** | Cero llamadas a Google Fonts. La de etiquetas y cifras se recorta a los 142 caracteres que realmente usa (14,4 KB → 6,3 KB); la del formulario se deja completa, porque tiene que poder escribir cualquier nombre |
 | 🍪 **Sin cookies, sin banner** | La analítica elegida no usa cookies, así que no hace falta consentimiento y la política de privacidad dice la verdad |
-| 🎬 **Vídeo reprocesado** | El original traía marca de agua, audio inútil y **un keyframe en 240 fotogramas**. Reencodado a 1 keyframe/segundo para que el scroll pueda controlar `currentTime` sin saltos |
+| 🖨️ **Fondos 3D en tiempo real** | Una «prensa» en WebGL2 calcula cada pieza y la imprime a dos tintas, a la resolución exacta de la pantalla. Baja la calidad sola si el equipo no puede, se para fuera de pantalla y tiene botón de pausa |
 | 🌍 **Bilingüe sin duplicar HTML** | El español es el contenido del elemento y el inglés viaja en `data-en`; antes cada cadena se escribía dos veces |
 | ♿ **`prefers-reduced-motion`** | Respetado en todas las animaciones |
 
@@ -78,9 +78,13 @@ llegan los clientes.
 ```
 src/
 ├── data/content.ts      Todo el texto ES/EN en un único archivo
-├── styles/global.css    Sistema de diseño: paleta, tipografías, cristal, aurora
+├── styles/global.css    Sistema de diseño: paleta, tipografías, sellos, impresos
+├── styles/prensa.css    Fondos animados: huecos, taco de resguardos, pantallas bajas
 ├── lib/i18n.ts          Helpers de idioma
-├── scripts/app.ts       Idioma, menú, revelados, animación de red neuronal, formulario
+├── scripts/app.ts       Idioma, menú, revelados, calculadora, formulario
+├── scripts/fondos.ts    Qué imprime la prensa en cada sección
+├── scripts/prensa.ts    El motor WebGL2
+├── scripts/formas.ts    Las piezas 3D, en GLSL
 ├── components/          Una sección por archivo
 └── pages/index.astro    Ensamblado + schema SEO
 

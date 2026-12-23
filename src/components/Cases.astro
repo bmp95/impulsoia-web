@@ -1,20 +1,14 @@
 ---
 import { cases } from "../data/content";
 import { ta } from "../lib/i18n";
-
-// Degradados de avatar dentro de la paleta (azul → violeta → turquesa)
-const avatars = [
-  "linear-gradient(135deg,#3b82f6,#1d4ed8)",
-  "linear-gradient(135deg,#06d6f5,#0891b2)",
-  "linear-gradient(135deg,#3b82f6,#06d6f5)",
-  "linear-gradient(135deg,#60a5fa,#2563eb)",
-  "linear-gradient(135deg,#22d3ee,#3b82f6)",
-  "linear-gradient(135deg,#0ea5e9,#075985)",
-  "linear-gradient(135deg,#06d6f5,#3b82f6)",
-  "linear-gradient(135deg,#2563eb,#06b6d4)",
-  "linear-gradient(135deg,#38bdf8,#1e40af)",
-];
 ---
+
+{/*
+  Son simulaciones y cada tarjeta lo dice, en pequeño pero legible (11 px y
+  contraste 5,4:1). No llevan nombres de persona ni cifras de resultado: el
+  número grande es la hora a la que llega el mensaje. Las condiciones están en
+  `cases`, en content.ts.
+*/}
 
 <section id="casos" class="relative px-[clamp(18px,5vw,48px)] py-[clamp(52px,7vh,92px)]">
   <div class="mx-auto max-w-[1180px]">
@@ -33,14 +27,14 @@ const avatars = [
             style={`--d:${(i % 3) * 90}ms`}
           >
             <div>
-              <div class="display gradtext text-[clamp(38px,3.6vw,48px)] leading-none">
-                {c.metric}
+              <div class="display gradtext text-[clamp(38px,3.6vw,48px)] leading-none" data-odo>
+                {c.hora}
               </div>
               <div
                 class="mt-2 font-mono text-[11.5px] tracking-[0.09em] text-muted uppercase"
-                {...ta(c.metricLabel)}
+                {...ta(c.asunto)}
               >
-                {c.metricLabel.es}
+                {c.asunto.es}
               </div>
             </div>
 
@@ -48,23 +42,26 @@ const avatars = [
               {c.quote.es}
             </blockquote>
 
-            <figcaption class="flex items-center gap-3 border-t border-white/8 pt-4">
-              <span
-                class="display flex h-11 w-11 flex-none items-center justify-center rounded-full text-[17px] text-[#050810] not-italic"
-                style={`background:${avatars[i % avatars.length]}`}
-              >
-                {c.initials}
-              </span>
+            <figcaption class="flex items-end justify-between gap-3 border-t border-ink/8 pt-4">
               <div>
-                <div class="text-[14px] font-semibold">{c.who}</div>
+                <div class="text-[14px] font-semibold" {...ta(c.who)}>
+                  {c.who.es}
+                </div>
                 <div class="text-[13px] text-muted" {...ta(c.role)}>
                   {c.role.es}
                 </div>
               </div>
+              <span class="flex-none font-mono text-[11px] text-muted" {...ta(cases.tag)}>
+                {cases.tag.es}
+              </span>
             </figcaption>
           </figure>
         ))
       }
     </div>
+
+    <p class="reveal mt-6 text-[12.5px] text-muted" {...ta(cases.note)}>
+      {cases.note.es}
+    </p>
   </div>
 </section>

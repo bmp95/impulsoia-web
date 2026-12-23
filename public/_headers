@@ -1,0 +1,18 @@
+# Cabeceras de impulsoia.io en Netlify. Sustituye al .htaccess, que Netlify ignora.
+# Al compilar se copia sola a dist/, que es lo que se publica.
+# El HTML no se cachea: es lo que hace Netlify por defecto.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+  Strict-Transport-Security: max-age=31536000
+
+# El CSS y el JS llevan un hash en el nombre: si cambian, cambia la dirección
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Las fuentes NO llevan hash: si se rehacen, hay que cambiarles el nombre
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

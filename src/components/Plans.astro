@@ -1,6 +1,6 @@
 ---
 import { plans } from "../data/content";
-import { ta } from "../lib/i18n";
+import { pre, ta } from "../lib/i18n";
 import Icon from "./Icon.astro";
 ---
 
@@ -26,15 +26,15 @@ import Icon from "./Icon.astro";
             ]}
             style={`--d:${i * 100}ms${
               p.featured
-                ? ";background:linear-gradient(160deg, rgb(59 130 246/.16), rgb(6 214 245/.07) 60%, transparent);border-color:rgb(59 130 246/.45)"
+                ? ";background:#fbf9f4;border-color:#16140f"
                 : ""
             }`}
           >
             {p.featured && <span class="glow-ring" aria-hidden="true" />}
             {p.featured && (
               <span
-                class="absolute -top-3 left-8 z-2 rounded-full px-3.5 py-1.5 font-mono text-[10.5px] tracking-[0.09em] text-[#050810] uppercase"
-                style="background:linear-gradient(100deg,var(--color-accent),var(--color-accent2))"
+                class="absolute -top-3 left-8 z-2 rounded-none px-3.5 py-1.5 font-mono text-[10.5px] tracking-[0.09em] text-[#fff6ee] uppercase"
+                style="background:#c23a09"
                 {...ta(plans.featuredLabel)}
               >
                 {plans.featuredLabel.es}
@@ -48,7 +48,7 @@ import Icon from "./Icon.astro";
               {p.tagline.es}
             </p>
 
-            <div class="mt-6 mb-6 border-y border-white/8 py-5">
+            <div class="mt-6 mb-6 border-y border-ink/8 py-5">
               <div class="display gradtext text-[clamp(34px,3.4vw,42px)] leading-none not-italic">
                 {p.setup}
               </div>
@@ -77,7 +77,7 @@ import Icon from "./Icon.astro";
 
             <a
               href="#contacto"
-              data-prefill={p.waMsg}
+              {...pre(p.waMsg)}
               data-track="cta-plan"
               data-track-detail={p.name.es}
               class:list={["btn mt-8 w-full", p.featured ? "btn-primary" : "btn-ghost"]}

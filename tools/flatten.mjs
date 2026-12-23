@@ -1,14 +1,18 @@
 /**
  * Deja el sitio en UNA SOLA carpeta, sin subdirectorios.
  *
- * Por que: el gestor de archivos de Hostinger sube ficheros sueltos pero se salta
- * las carpetas sin avisar. El sitio acababa publicado con el HTML correcto y sin
- * CSS, fuentes ni video. Con todo plano, cualquier metodo de subida funciona.
+ * Por que: hay gestores de archivos que suben ficheros sueltos pero se saltan las
+ * carpetas sin avisar, y el sitio acababa publicado con el HTML correcto y sin CSS
+ * ni fuentes. Con todo plano, cualquier metodo de subida funciona.
+ *
+ * impulsoia.io NO lo necesita: Netlify compila la rama main de GitHub y publica
+ * `dist/`. Esto queda para llevar la web a un alojamiento donde se suba a mano.
  *
  *   npm run build && node tools/flatten.mjs
  *
  * Genera `deploy/` a partir de `dist/`. Los nombres con hash se conservan, asi
- * que la cache larga del .htaccess sigue siendo segura.
+ * que la cache larga de `public/_headers` sigue siendo segura. Las fuentes no llevan
+ * hash: si cambia una, hay que cambiarle tambien el nombre.
  */
 import { readdirSync, statSync, mkdirSync, copyFileSync, readFileSync, writeFileSync, rmSync, existsSync } from "node:fs";
 import { join, basename, extname } from "node:path";

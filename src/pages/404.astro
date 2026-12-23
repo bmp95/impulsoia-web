@@ -1,0 +1,115 @@
+---
+/**
+ * Página de error. Netlify sirve `404.html` solo, para cualquier dirección que no
+ * exista, y con el código correcto. Antes las direcciones malas caían en la portada
+ * con un 200 y Google podía indexarlas como copias.
+ *
+ * No va en el sitemap ni se indexa.
+ */
+import "../styles/global.css";
+import { BRAND, hero } from "../data/content";
+import { analytics } from "../data/analytics";
+import { wa } from "../lib/i18n";
+
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import Icon from "../components/Icon.astro";
+
+const fonts = ["/fonts/archivo-latin.woff2", "/fonts/plexmono.woff2"];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Esta página no existe | {BRAND.name}</title>
+    <meta name="robots" content="noindex, follow" />
+
+    <script is:inline>document.documentElement.classList.add("js");</script>
+    <link rel="icon" type="image/svg+xml" href="/favicon-v2.svg" />
+    <link rel="apple-touch-icon" href="/favicon-v2.png" />
+    <meta name="theme-color" content="#f2efe8" />
+
+    {fonts.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
+
+    {
+      analytics.provider === "umami" && analytics.siteId && (
+        <script defer src={`${analytics.umamiHost}/script.js`} data-website-id={analytics.siteId} />
+      )
+    }
+  </head>
+
+  <body id="top">
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
+
+    <div class="grain" aria-hidden="true"></div>
+
+    <Nav interior />
+
+    <main id="contenido" class="relative z-10">
+      <section class="relative px-[clamp(18px,5vw,48px)] pt-[clamp(120px,19vh,210px)] pb-[clamp(72px,14vh,150px)]">
+        <div class="gridlines"></div>
+        <div class="relative z-10 mx-auto grid max-w-[1180px] items-center gap-x-[clamp(40px,5vw,72px)] gap-y-14 lg:grid-cols-[1.06fr_0.94fr]">
+          <div>
+            <span class="eyebrow reveal">Error 404</span>
+            <h1 class="display mt-6 text-[clamp(34px,4.3vw,60px)]">Esta página no existe. Lo hemos mirado dos veces.</h1>
+            <p class="mt-7 max-w-[520px] text-[clamp(16px,1.35vw,19px)] leading-[1.65] text-muted">
+              O la hemos cambiado de sitio, o el enlace venía mal escrito. Desde la portada llegas a todo.
+            </p>
+            <div class="mt-9 flex flex-wrap gap-3.5">
+              <a href="/" class="btn btn-primary max-sm:w-full">
+                <Icon name="arrow" size={18} />
+                <span>Ir a la portada</span>
+              </a>
+              <a {...wa(hero.waMsg)} data-track="whatsapp-directo" class="btn btn-ghost max-sm:w-full">
+                <Icon name="whatsapp" size={18} />
+                <span>Preguntar por WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="taco crops relative" aria-hidden="true">
+            <div class="band flex items-center justify-between gap-4 px-5 py-2.5 font-mono text-[11.5px] tracking-[0.1em]">
+              <span>Objetos perdidos</span>
+              <span class="text-accent">N.º 404</span>
+            </div>
+            <div class="taco-bloc">
+              <div class="hoja">
+                <span
+                  class="stamp slam right-4 bottom-3.5 sm:bottom-[26px]"
+                  style="--stamp-rot:-7deg; --stamp-size:clamp(15px,1.25vw,19px)"
+                >
+                  Extraviada
+                </span>
+                <dl class="impreso max-sm:pb-16">
+                  <div>
+                    <dt class="campo">Objeto</dt>
+                    <dd>Una página web</dd>
+                  </div>
+                  <div>
+                    <dt class="campo">Buscada en</dt>
+                    <dd>Todos los cajones</dd>
+                  </div>
+                  <div>
+                    <dt class="campo">Estado</dt>
+                    <dd class="font-semibold text-accent">NO APARECE</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="relative z-10">
+      <Footer interior />
+    </div>
+
+    <script>
+      import "../scripts/app.ts";
+    </script>
+  </body>
+</html>

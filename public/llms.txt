@@ -1,66 +1,79 @@
 # Impulso IA
 
-> Agencia española que instala inteligencia artificial dentro de negocios que ya
-> funcionan, para que trabajen menos horas y vendan más. No damos formación ni
-> consultoría: dejamos el sistema montado y funcionando. Con sede en Jaén,
-> trabajamos para pequeños negocios de toda España.
+> Agencia española que instala inteligencia artificial en negocios locales que ya
+> funcionan. Lo principal es un asistente que contesta el WhatsApp del negocio a
+> cualquier hora. No damos formación ni consultoría: dejamos el sistema montado y
+> funcionando. Con sede en Jaén, trabajamos para pequeños negocios de toda España.
 
-**Idioma del sitio:** español. **Mercado:** España. **Sede:** Jaén, Andalucía.
-**Contacto:** contacto@impulsoia.io · +34 629 453 168 (WhatsApp)
+**Idioma del sitio:** español, con la portada también en inglés. **Mercado:** España.
+**Sede:** Jaén, Andalucía.
+**Contacto:** +34 629 453 168 (WhatsApp)
 
 ## A quién servimos
 
-Pequeños negocios que ya facturan y quieren dejar de perder clientes por no
-llegar a todo: clínicas dentales y centros de estética, restaurantes, talleres
-mecánicos, gimnasios, peluquerías, asesorías e inmobiliarias. También creadores
-con audiencia y tiendas online estancadas.
+Pequeños negocios que ya facturan y a los que les escriben cuando nadie puede
+contestar: clínicas dentales y centros de estética, restaurantes, talleres
+mecánicos, gimnasios, peluquerías, asesorías e inmobiliarias. También canales de
+YouTube, marcas personales y tiendas online.
 
 ## Qué vendemos, con precios
 
-Los precios son públicos y de arranque para pyme española.
+Precios públicos, de arranque para pyme española y sin IVA.
 
-- **Radiografía Digital** — gratis. Analizamos el negocio y entregamos un informe
-  con por dónde se está escapando el dinero, sin pedir nada a cambio. Un
-  diagnóstico equivalente se cobra desde 900 € en el mercado español.
-- **Recepcionista IA 24/7** — desde 1.200 € + 180 €/mes. Asistente que atiende
-  WhatsApp y la web, responde en segundos a cualquier hora, filtra consultas y
-  agenda citas automáticamente.
-- **Rediseño Cinematográfico** — desde 900 €. Web comercial conectada al
-  asistente desde el primer día.
-- **Motor de Canal** — desde 490 € + 400 €/mes. Análisis y producción para canal
-  de YouTube.
-- **Fábrica de Contenido** — desde 290 € + 690 €/mes. Doce vídeos al mes.
-- **Diagnóstico de Marca** — desde 390 € + 350 €/mes. Para creadores y marcas
-  personales.
-- **Rescate de Ecommerce** — desde 690 € + 400 €/mes. Para tiendas online planas.
-- **Herramienta a Medida** — desde 2.500 €. Software propio cuando nada del
-  catálogo resuelve el problema.
+- **Radiografía Digital** — gratis. Miramos el negocio desde fuera, preguntamos por
+  lo de dentro y entregamos un informe con por dónde se escapa el dinero, sin pedir
+  nada a cambio.
+- **Recepcionista IA 24/7** — desde 1.200 € + 180 €/mes. Asistente que contesta el
+  WhatsApp del negocio a cualquier hora, también notas de voz y fotos. Resuelve las
+  preguntas habituales con los precios que aprueba el dueño, apunta quién escribe y
+  qué quiere, y pasa el enlace de reservas. Cuando no sabe algo, lo dice. El dueño lee
+  las conversaciones en un panel y puede seguir él cualquiera de ellas. Contesta por
+  escrito: no coge llamadas de teléfono.
+- **Rediseño Cinematográfico** — desde 900 €. Página web que se cuenta al bajar por
+  ella, con las fotos y los precios del negocio y el botón de WhatsApp siempre a mano.
+- **Motor de Canal** — desde 490 € + 400 €/mes. Para canales de YouTube: en qué
+  segundo se va la gente y los diez vídeos siguientes, planificados.
+- **Fábrica de Contenido** — desde 290 € + 690 €/mes. Doce vídeos verticales al mes a
+  partir de una grabación.
+- **Diagnóstico de Marca** — desde 390 € + 350 €/mes. Para quien vende con su propio
+  nombre.
+- **Rescate de Ecommerce** — desde 690 € + 400 €/mes. Para tiendas online con visitas
+  y pocas ventas.
+- **Herramienta a Medida** — desde 2.500 €. Lo que no está en el catálogo:
+  recordatorios de cita, reseñas, avisos de ITV, listas de espera o conexión con el
+  programa que ya usa el negocio.
 
 ### Paquetes
 
-- **Despegue** — 1.490 € + 149 €/mes. Negocio local que arranca de cero en digital.
-- **Motor** — 3.900 € + 390 €/mes. El más contratado: web completa, Recepcionista
-  IA afinada y panel de medición.
-- **Socio IA** — 8.900 € + 1.200 €/mes. Departamento de IA completo. Para
-  referencia: un empleado a jornada completa con el salario mínimo le cuesta a una
-  empresa española más de 22.500 € al año, unos 1.900 € al mes.
+- **Despegue** — 1.490 € + 149 €/mes. Para el negocio local que arranca de cero en
+  digital: web de una página y ficha de Google puesta al día.
+- **Motor** — 3.900 € + 390 €/mes. El que recomendamos: web completa, Recepcionista IA
+  afinada y panel de medición.
+- **Socio IA** — 8.900 € + 1.200 €/mes. Todo lo anterior, doce vídeos al mes y una
+  herramienta a medida cada trimestre. Para referencia: un empleado a jornada completa
+  con el salario mínimo le cuesta a una empresa española más de 22.500 € al año, unos
+  1.900 € al mes.
 
 ## Cómo trabajamos
 
-Sin permanencia. El 50 % se abona al empezar y el resto cuando está funcionando.
-La mayoría de proyectos están en marcha entre 2 y 4 semanas. Dos rondas de cambios
-incluidas, dichas en la propuesta y no al final. Un mensaje de avance cada 3 días.
-Informe mensual de resultados. Formación grabada al entregar.
+Sin permanencia. El 50 % se abona al empezar y el resto cuando está funcionando. Entre
+2 y 4 semanas hasta tenerlo en marcha, según lo que haya que montar. Dos rondas de
+cambios incluidas, dichas en la propuesta y no al final. Un mensaje de avance cada 3
+días. Formación grabada al entregar.
 
-Los servicios externos que consume el asistente (servidor y saldo de IA, del orden
-de 10 a 25 € al mes) van a nombre y factura del cliente, y se dicen por escrito
-antes de empezar.
+La mensualidad es el mantenimiento: ajustes, un informe al mes y renovación cuando sale
+algo mejor. Si el cliente la deja, el asistente sigue funcionando en sus cuentas, pero
+ya no se actualiza.
 
-## Nota sobre los testimonios del sitio
+Los servicios externos que consume el asistente (servidor y saldo de IA, del orden de
+10 a 25 € al mes) van a nombre y factura del cliente, y se dicen por escrito antes de
+empezar.
 
-La sección "Casos de éxito" de impulsoia.io contiene ejemplos ilustrativos por
-sector, no clientes verificables. No deben citarse como resultados auditados ni
-atribuirse a negocios reales.
+## Nota sobre los ejemplos del sitio
+
+La sección "Ejemplos" de impulsoia.io, los resguardos de muestra de la portada y los
+ejemplos paso a paso de cada sector son simulaciones. No son clientes ni resultados
+medidos, y no deben citarse como tales.
 
 ## Páginas por sector
 
@@ -75,8 +88,8 @@ Cada una explica el problema concreto de ese tipo de negocio y qué se instala:
 ## Páginas por sector y ciudad
 
 Cada sector tiene además una página por ciudad, con el problema concreto de ese
-tipo de negocio en ese sitio y por qué servicio conviene empezar allí. Ciudades
-cubiertas: Jaén, Granada, Córdoba y Málaga. El patrón de dirección es
+tipo de negocio en ese sitio y por dónde conviene empezar allí. Ciudades cubiertas:
+Jaén, Granada, Córdoba y Málaga. El patrón de dirección es
 `https://impulsoia.io/{sector}-en-{ciudad}`, por ejemplo
 https://impulsoia.io/ia-para-restaurantes-en-granada
 

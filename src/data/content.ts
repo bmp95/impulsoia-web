@@ -12,19 +12,19 @@ export const BRAND = {
   name: "Impulso IA",
   phone: "34629453168",
   phonePretty: "+34 629 453 168",
+  /** Solo para los textos legales: el aviso legal tiene que dar un correo (art. 10 LSSI).
+      El contacto que se ofrece en la web es únicamente WhatsApp. */
   email: "contacto@impulsoia.io",
   site: "https://impulsoia.io/",
-  /** Clave de Web3Forms para el envío por email del formulario. */
-  formKey: "anqx-gkhh-l48x-7swk",
 };
 
 export const meta = {
-  title: "Impulso IA — No te enseñamos a usar IA. Te la dejamos funcionando",
+  title: "Impulso IA · No te enseñamos a usar IA. Te la dejamos funcionando",
   description:
-    "Instalamos inteligencia artificial en negocios que ya funcionan: Radiografía Digital gratuita, Recepcionista IA 24/7 por WhatsApp, web y automatizaciones. Desde 1.490 €.",
-  ogTitle: "Impulso IA — No te enseñamos a usar IA. Te la dejamos funcionando",
+    "Instalamos IA en negocios que ya funcionan: un asistente que contesta tu WhatsApp a cualquier hora, tu web y herramientas a medida. Desde 1.490 € más IVA.",
+  ogTitle: "Impulso IA · No te enseñamos a usar IA. Te la dejamos funcionando",
   ogDescription:
-    "Radiografía Digital gratuita, Recepcionista IA 24/7 y automatizaciones para tu negocio. Respuesta el mismo día.",
+    "Un asistente que contesta tu WhatsApp a cualquier hora, tu web y herramientas a medida. Empieza por la Radiografía Digital, que es gratis.",
   keywords:
     "inteligencia artificial para negocios, automatización WhatsApp, asistente IA, páginas web comerciales, automatizaciones para pymes, IA para clínicas, IA para restaurantes, captación de clientes con IA, España",
 };
@@ -33,7 +33,7 @@ export const nav: { href: string; label: S }[] = [
   { href: "#servicios", label: { es: "Servicios", en: "Services" } },
   { href: "#inteligencia", label: { es: "Cómo funciona", en: "How it works" } },
   { href: "#cercania", label: { es: "Por qué nosotros", en: "Why us" } },
-  { href: "#casos", label: { es: "Casos", en: "Cases" } },
+  { href: "#casos", label: { es: "Ejemplos", en: "Examples" } },
   { href: "#planes", label: { es: "Planes", en: "Plans" } },
   { href: "#faq", label: { es: "FAQ", en: "FAQ" } },
 ];
@@ -51,53 +51,25 @@ export const hero = {
     en: "We leave it running for you.",
   },
   body: {
-    es: "Instalamos inteligencia artificial dentro de negocios que ya funcionan, para que trabajes menos horas y vendas más. Nos vamos, y sigue funcionando sola.",
-    en: "We install AI inside businesses that already work, so you put in fewer hours and sell more. We leave, and it keeps running on its own.",
+    es: "Instalamos inteligencia artificial en negocios que ya funcionan, para que quien te escribe tenga respuesta aunque tú tengas las manos ocupadas. La montamos, la probamos contigo y sigue sola cuando nos vamos.",
+    en: "We install AI inside businesses that already work, so whoever messages you gets an answer even when your hands are full. We build it, test it with you, and it keeps going after we leave.",
   },
   ctaPrimary: { es: "Quiero mi Radiografía Digital", en: "Get my Digital X-Ray" },
   ctaSecondary: { es: "Ver servicios", en: "See services" },
-  waMsg: "Hola, quiero mi Radiografía Digital gratuita",
+  waMsg: { es: "Hola, quiero mi Radiografía Digital gratuita", en: "Hi, I'd like my free Digital X-Ray" },
   trust: [
     { es: "Respuesta el mismo día", en: "Same-day reply" },
     { es: "Sin permanencia", en: "No lock-in" },
     { es: "Hablas con quien lo monta", en: "You talk to who builds it" },
   ] as S[],
-  chat: {
-    assistant: { es: "Asistente IA", en: "AI Assistant" },
-    status: { es: "en línea · WhatsApp", en: "online · WhatsApp" },
-    messages: [
-      {
-        from: "user",
-        text: { es: "Hola, ¿tienen turno para hoy?", en: "Hi, any availability today?" },
-      },
-      {
-        from: "bot",
-        text: {
-          es: "¡Hola! Sí, tenemos 17:30 y 19:00 disponibles hoy. ¿Te agendo una?",
-          en: "Hi! Yes, we have 5:30 and 7:00 PM open today. Want me to book one?",
-        },
-      },
-      {
-        from: "user",
-        text: { es: "La de 19:00, gracias.", en: "The 7 PM one, thanks." },
-      },
-      {
-        from: "bot",
-        text: {
-          es: "Agendado. Te envío la confirmación por aquí.",
-          en: "Booked. I'll send you the confirmation here.",
-        },
-      },
-    ],
-  },
   marqueeLabel: { es: "Para negocios como", en: "For businesses like" },
   marquee: [
     { es: "Clínicas", en: "Clinics" },
     { es: "Restaurantes", en: "Restaurants" },
     { es: "Inmobiliarias", en: "Real estate" },
-    { es: "Talleres", en: "Workshops" },
+    { es: "Talleres", en: "Garages" },
     { es: "Peluquerías", en: "Salons" },
-    { es: "Asesorías", en: "Consultancies" },
+    { es: "Asesorías", en: "Tax advisers" },
     { es: "Comercios", en: "Retail" },
     { es: "Gimnasios", en: "Gyms" },
   ] as S[],
@@ -110,8 +82,8 @@ export const services = {
     en: "Eight ways to take work off your hands.",
   },
   body: {
-    es: "No hace falta contratarlas todas. Empiezas por una, y la Radiografía te dice cuál.",
-    en: "You don't need all of them. You start with one, and the X-Ray tells you which.",
+    es: "No hace falta contratarlas todas. Empiezas por una, y la Radiografía te dice cuál. Precios sin IVA.",
+    en: "You don't need all of them. You start with one, and the X-Ray tells you which. Prices exclude VAT.",
   },
   // Nombres COMERCIALES, nunca el nombre interno del kit (regla de marca).
   // Precios de arranque para pyme; son suelos, no techos.
@@ -119,12 +91,12 @@ export const services = {
     {
       icon: "scan",
       title: { es: "Radiografía Digital", en: "Digital X-Ray" },
-      price: { es: "Gratis · desde 0 €", en: "Free · from €0" },
+      price: { es: "Gratis", en: "Free" },
       /** Precio de arranque en euros, para el schema. 0 = gratis. */
       priceFrom: 0,
       body: {
-        es: "Analizamos tu negocio y te decimos por dónde se te está escapando el dinero. Sin suavizar nada y sin pedirte nada a cambio.",
-        en: "We analyse your business and tell you where the money is leaking. Unvarnished, and with nothing asked in return.",
+        es: "Miramos tu negocio desde fuera y te preguntamos por lo de dentro. Te decimos por dónde se te va el dinero, sin suavizar nada y sin pedirte nada a cambio.",
+        en: "We look at your business from the outside and ask you about the inside. Then we tell you where the money is leaking, unvarnished and with nothing asked in return.",
       },
     },
     {
@@ -134,8 +106,8 @@ export const services = {
       /** Precio de arranque en euros, para el schema. 0 = gratis. */
       priceFrom: 1200,
       body: {
-        es: "Contesta en segundos a las once de la noche, distingue al curioso del cliente y te llena la agenda mientras duermes.",
-        en: "Answers in seconds at eleven at night, tells browsers from buyers, and fills your calendar while you sleep.",
+        es: "Contesta tu WhatsApp a cualquier hora, resuelve lo de siempre, apunta a quien va en serio y le pasa tu enlace para reservar.",
+        en: "Answers your WhatsApp at any hour, handles the usual questions, notes down the serious ones and sends them your booking link.",
       },
     },
     {
@@ -145,8 +117,8 @@ export const services = {
       /** Precio de arranque en euros, para el schema. 0 = gratis. */
       priceFrom: 900,
       body: {
-        es: "La mayoría de webs son un folleto caro que no hace nada. La tuya pide el teléfono, resuelve dudas y cierra la cita.",
-        en: "Most sites are an expensive brochure that does nothing. Yours asks for the phone, answers questions and books the appointment.",
+        es: "Tu web, contada como una película: quien baja por ella va entrando en tu negocio. Con tus fotos, tus precios y el botón de escribirte siempre a mano.",
+        en: "Your website, told like a film: as people scroll, they walk into your business. With your photos, your prices and the button to message you always at hand.",
       },
     },
     {
@@ -156,8 +128,8 @@ export const services = {
       /** Precio de arranque en euros, para el schema. 0 = gratis. */
       priceFrom: 490,
       body: {
-        es: "Miramos qué vídeos te traen clientes y cuáles solo traen visitas. Después montamos la máquina de repetir los primeros.",
-        en: "We look at which videos bring customers and which only bring views. Then we build the machine to repeat the first kind.",
+        es: "Para canales de YouTube. Te decimos en qué segundo se te va la gente y te dejamos planificados los diez vídeos siguientes.",
+        en: "For YouTube channels. We tell you the exact second people leave and hand you the next ten videos, already planned.",
       },
     },
     {
@@ -167,8 +139,8 @@ export const services = {
       /** Precio de arranque en euros, para el schema. 0 = gratis. */
       priceFrom: 290,
       body: {
-        es: "Doce vídeos al mes sin que enciendas la cámara ni abras un editor.",
-        en: "Twelve videos a month without you turning on a camera or opening an editor.",
+        es: "Grabas una vez al mes y te devolvemos doce vídeos verticales, con subtítulos y sin silencios, listos para publicar.",
+        en: "You record once a month and we hand back twelve vertical videos, subtitled, dead air removed, ready to post.",
       },
     },
     {
@@ -178,8 +150,8 @@ export const services = {
       /** Precio de arranque en euros, para el schema. 0 = gratis. */
       priceFrom: 390,
       body: {
-        es: "Te decimos qué parte de tu audiencia compra, qué contenido la aleja y qué sigues haciendo solo por costumbre.",
-        en: "We tell you which part of your audience buys, what content pushes them away, and what you keep doing out of habit.",
+        es: "Para quien vende con su propio nombre. Te decimos si el problema es que no te encuentran, no te entienden, no te creen o no te contratan.",
+        en: "For people who sell under their own name. We tell you whether they can't find you, don't get you, don't believe you or don't hire you.",
       },
     },
     {
@@ -189,8 +161,8 @@ export const services = {
       /** Precio de arranque en euros, para el schema. 0 = gratis. */
       priceFrom: 690,
       body: {
-        es: "Vendes, pero llevas dos años en la misma cifra. Buscamos por dónde se cae el carrito y lo tapamos.",
-        en: "You sell, but you have been stuck at the same number for two years. We find where the cart leaks and plug it.",
+        es: "Para tiendas online con visitas y pocas ventas. Te señalamos los cinco puntos donde se cae la gente y te reescribimos la ficha del producto estrella.",
+        en: "For online shops with visits and few sales. We point out the five places where people drop off and rewrite your star product page.",
       },
     },
     {
@@ -200,8 +172,8 @@ export const services = {
       /** Precio de arranque en euros, para el schema. 0 = gratis. */
       priceFrom: 2500,
       body: {
-        es: "Si tu problema no está en esta lista, te construimos el software que le falta a tu negocio.",
-        en: "If your problem is not on this list, we build the software your business is missing.",
+        es: "Recordatorios de cita, reseñas, avisos de ITV, listas de espera. Si a tu negocio le falta algo que no está en esta lista, se lo construimos.",
+        en: "Appointment reminders, reviews, MOT notices, waiting lists. If your business is missing something that isn't on this list, we build it.",
       },
     },
   ],
@@ -214,32 +186,33 @@ export const services = {
     en: "We analyse your business and show you the report before you decide anything. If it's not useful, there's no second conversation.",
   },
   ctaLink: { es: "Pedir la mía", en: "Request mine" },
-  ctaWaMsg: "Hola, quiero mi Radiografía Digital gratuita",
+  ctaWaMsg: { es: "Hola, quiero mi Radiografía Digital gratuita", en: "Hi, I'd like my free Digital X-Ray" },
 };
 
 export const intelligence = {
   eyebrow: { es: "02 — IA aplicada", en: "02 — Applied AI" },
-  titleA: { es: "Cada día sin IA,", en: "Every day without AI," },
-  titleB: { es: "lo gana tu competencia.", en: "your competition wins." },
+  titleA: { es: "Esto es lo que pasa", en: "This is what happens" },
+  titleB: { es: "el día que la encendemos.", en: "the day we switch it on." },
   body: {
-    es: "No es el futuro: es lo que tus rivales ya usan hoy para responder al instante, cerrar más y trabajar menos. Cada semana que esperas, la ventaja es suya.",
-    en: "It's not the future — it's what your rivals already use today to reply instantly, close more and work less. Every week you wait, the edge is theirs.",
+    es: "Le damos tus precios, tus horarios y las preguntas que te hacen siempre. La pruebas tú antes que nadie. Desde ese día contesta tu WhatsApp, de día y de noche.",
+    en: "We give it your prices, your hours and the questions you always get. You try it before anyone else does. From that day on it answers your WhatsApp, day and night.",
   },
   scrollHint: { es: "Desliza para encenderla", en: "Scroll to power it on" },
   idle: { es: "En reposo", en: "Idle" },
   steps: [
-    { at: 0.12, label: { es: "Conecta datos", en: "Connects data" } },
-    { at: 0.4, label: { es: "Aprende", en: "Learns" } },
-    { at: 0.65, label: { es: "Automatiza", en: "Automates" } },
-    { at: 0.9, label: { es: "Decide", en: "Decides" } },
+    // Cortas a propósito: en el móvil van de dos en dos
+    { at: 0.12, label: { es: "Aprende tus precios", en: "Learns your prices" } },
+    { at: 0.4, label: { es: "Habla como tú", en: "Talks like you" } },
+    { at: 0.65, label: { es: "La pruebas tú", en: "You try it first" } },
+    { at: 0.9, label: { es: "Contesta sola", en: "Answers alone" } },
   ],
 };
 
 export const process = {
   eyebrow: { es: "03 — Cómo funciona", en: "03 — How it works" },
   title: {
-    es: "De la primera llamada a tenerlo funcionando pasan semanas, no meses.",
-    en: "From the first call to having it running takes weeks, not months.",
+    es: "De la primera charla a tenerlo en marcha, entre dos y cuatro semanas.",
+    en: "From the first chat to up and running, two to four weeks.",
   },
   steps: [
     {
@@ -252,7 +225,7 @@ export const process = {
     },
     {
       n: "02",
-      title: { es: "Implementación", en: "Implementation" },
+      title: { es: "Montaje", en: "Build" },
       body: {
         es: "Lo montamos nosotros entero. Tú nos das los accesos una vez, y lo siguiente que haces es aprender a usarlo.",
         en: "We build all of it. You hand over access once, and the next thing you do is learn to use it.",
@@ -260,10 +233,10 @@ export const process = {
     },
     {
       n: "03",
-      title: { es: "Optimización", en: "Optimization" },
+      title: { es: "Mantenimiento", en: "Upkeep" },
       body: {
-        es: "Cada mes ajustamos algo y te enseñamos cuánto ha cambiado. Lo que no mejora, se cambia o se quita.",
-        en: "Every month we tune something and show you how much it moved. What does not improve gets changed or removed.",
+        es: "Cada mes lo ajustamos, te contamos qué ha cambiado y lo renovamos cuando sale algo mejor. Eso es lo que paga la mensualidad.",
+        en: "Every month we tune it, tell you what changed and upgrade it when something better comes out. That's what the monthly fee pays for.",
       },
     },
   ],
@@ -281,16 +254,16 @@ export const closeness = {
   titleA: { es: "Antes de tocar nada,", en: "Before touching anything," },
   titleB: { es: "nos sentamos en tu silla.", en: "we sit in your chair." },
   body: {
-    es: "No vendemos un paquete cerrado y lo encajamos a la fuerza. Primero entendemos cómo entra un cliente en tu negocio, quién contesta el teléfono, qué se te cae los viernes por la tarde. La solución sale de ahí, no de una plantilla.",
-    en: "We don't sell a closed package and force it to fit. First we learn how a customer reaches your business, who answers the phone, what falls apart on a Friday afternoon. The solution comes from that, not from a template.",
+    es: "Queremos saber cómo entra un cliente en tu negocio, quién mira el WhatsApp y qué se te cae los viernes por la tarde. Lo que montamos sale de ahí.",
+    en: "We want to know how a customer reaches your business, who checks the WhatsApp and what falls apart on a Friday afternoon. What we build comes from that.",
   },
   pillars: [
     {
       icon: "scan",
       title: { es: "Trabajamos antes de cobrarte", en: "We work before charging you" },
       body: {
-        es: "Analizamos tu negocio y te enseñamos el informe sin pedirte nada. Si lo que ves no te sirve, ahí acaba. Un diagnóstico así se cobra desde 900 € en el mercado.",
-        en: "We analyse your business and show you the report without asking for anything. If it isn't useful, that's where it ends. A diagnosis like this starts at €900 elsewhere.",
+        es: "Analizamos tu negocio y te enseñamos el informe sin pedirte nada. Si lo que ves no te sirve, ahí acaba la historia.",
+        en: "We analyse your business and show you the report without asking for anything. If what you see isn't useful, that's the end of the story.",
       },
     },
     {
@@ -303,10 +276,10 @@ export const closeness = {
     },
     {
       icon: "wrench",
-      title: { es: "Nada sale de plantilla", en: "Nothing comes off a template" },
+      title: { es: "Aprende a hablar como tú", en: "It learns to talk like you" },
       body: {
-        es: "Tu asistente aprende tus horarios, tus precios y tu forma de hablar. Si tu problema no lo resuelve nada del catálogo, te construimos la herramienta que falta.",
-        en: "Your assistant learns your hours, your prices and how you speak. If nothing in the catalogue solves your problem, we build the missing tool.",
+        es: "Tus horarios, tus precios, tus expresiones y hasta lo que prefieres no contestar por escrito. Y si te hace falta algo que no tenemos, te lo construimos.",
+        en: "Your hours, your prices, your turns of phrase, even what you'd rather not answer in writing. And if you need something we don't have, we build it.",
       },
     },
   ],
@@ -328,8 +301,8 @@ export const closeness = {
       en: "Two rounds of changes included, stated in the proposal and not at the end.",
     },
     {
-      es: "Todos los meses, sin que tengas que pedirlo, un informe con lo que ha pasado y lo que proponemos.",
-      en: "Every month, without you having to ask, a report on what happened and what we propose.",
+      es: "Con la mensualidad, un informe cada mes sin que tengas que pedirlo: qué ha pasado y qué proponemos.",
+      en: "With the monthly fee, a report every month without you having to ask: what happened and what we propose.",
     },
     {
       es: "Formación grabada al entregar, para que la vuelvas a ver cuando la necesites.",
@@ -344,44 +317,44 @@ export const closeness = {
 
 export const flow = {
   eyebrow: {
-    es: "05 — Cómo mejora tu negocio",
-    en: "05 — How it improves your business",
+    es: "05 — Un mensaje cualquiera",
+    en: "05 — An ordinary message",
   },
   title: {
-    es: "De un mensaje a una venta, sin que muevas un dedo.",
-    en: "From a message to a sale, without lifting a finger.",
+    es: "De un mensaje a una cita, sin soltar lo que estás haciendo.",
+    en: "From a message to a booking, without dropping what you're doing.",
   },
   nodes: [
     {
       n: "01",
       title: { es: "Un cliente escribe", en: "A customer messages you" },
       body: {
-        es: "Por WhatsApp, tu web o redes. Un martes a las once de la noche, por ejemplo.",
-        en: "Via WhatsApp, your site or social. On a Tuesday at eleven at night, say.",
+        es: "Por WhatsApp o desde el botón de tu web. Un martes a las once de la noche, por ejemplo.",
+        en: "On WhatsApp or from the button on your site. On a Tuesday at eleven at night, say.",
       },
     },
     {
       n: "02",
-      title: { es: "La IA responde al instante", en: "AI replies instantly" },
+      title: { es: "Le contesta en segundos", en: "It answers in seconds" },
       body: {
-        es: "Resuelve sus dudas y separa al que va en serio del que solo está mirando.",
-        en: "Answers their questions and tells the serious ones from the browsers.",
+        es: "Saluda como el asistente virtual de tu negocio y resuelve lo de siempre: precios, horarios, dudas.",
+        en: "It says hello as your business's virtual assistant and handles the usual: prices, hours, questions.",
       },
     },
     {
       n: "03",
-      title: { es: "Agenda o vende por ti", en: "Books or sells for you" },
+      title: { es: "Le abre la agenda", en: "It opens your calendar" },
       body: {
-        es: "Le da hueco en tu agenda o cierra el pedido. Sin preguntarte.",
-        en: "Gives them a slot in your calendar or closes the order. Without asking you.",
+        es: "Le pasa tu enlace para reservar y te deja apuntado quién es y qué quiere.",
+        en: "It sends your booking link and notes down who they are and what they want.",
       },
     },
     {
       n: "04",
       title: { es: "Te enteras por la mañana", en: "You find out in the morning" },
       body: {
-        es: "Abres el móvil y ves lo que pasó mientras dormías.",
-        en: "You open your phone and see what happened while you slept.",
+        es: "Abres el panel y lees la conversación entera. Si quieres seguirla tú, la sigues tú.",
+        en: "You open the panel and read the whole conversation. If you want to take over, you take over.",
       },
     },
   ],
@@ -399,132 +372,136 @@ export const flow = {
       italic: true,
       title: { es: "Respuesta inmediata", en: "Instant reply" },
       body: {
-        es: "Quien pregunta y no recibe respuesta no espera: escribe al siguiente de la lista.",
-        en: "Whoever asks and gets no answer does not wait. They message the next name on the list.",
+        es: "Quien pregunta en tres sitios suele quedarse con el primero que le contesta.",
+        en: "Whoever asks in three places usually goes with the first one to answer.",
       },
     },
     {
       big: { es: "1", en: "1" },
       title: { es: "Un solo sitio", en: "One place" },
       body: {
-        es: "Conversaciones, citas y ventas en la misma pantalla. Sin dar vueltas por cinco aplicaciones.",
-        en: "Conversations, bookings and sales on one screen. No hopping between five apps.",
+        es: "Todas las conversaciones en la misma pantalla, con un botón para contestar tú cuando quieras.",
+        en: "Every conversation on one screen, with a button to step in whenever you like.",
       },
     },
   ],
 };
 
 /**
- * OJO: estos testimonios son ILUSTRATIVOS, no clientes reales.
- * Sustitúyelos por casos reales (con permiso) en cuanto los tengas.
+ * SIMULACIONES, no clientes.
+ *
+ * Se quedan mientras no haya casos de verdad, con tres condiciones:
+ *   - cada tarjeta lleva «simulación», discreta pero legible, y `note` al pie;
+ *   - ni nombres de personas ni cifras de resultado: el número grande es la hora
+ *     a la que llega el mensaje;
+ *   - lo que hace el asistente en cada escena lo hace hoy el que se instala: contestar a
+ *     cualquier hora, entender audios y fotos, dar los precios aprobados, pasar
+ *     el enlace de reserva y decir que no sabe algo.
+ * Cuando haya clientes que quieran contarlo, este sitio es suyo.
  */
 export const cases = {
-  eyebrow: { es: "06 — Casos de éxito", en: "06 — Success stories" },
+  eyebrow: { es: "06 — Ejemplos", en: "06 — Examples" },
   title: {
-    es: "Lo que cambia cuando alguien contesta siempre.",
-    en: "What changes when someone always answers.",
+    es: "Nueve ratos en los que nadie puede contestar.",
+    en: "Nine moments when nobody can answer.",
+  },
+  tag: { es: "simulación", en: "simulation" },
+  note: {
+    es: "Escenas simuladas. Lo que hace el asistente en ellas es lo que hace hoy.",
+    en: "Simulated scenes. What the assistant does in them is what it does today.",
   },
   items: [
     {
-      metric: "+40%",
-      metricLabel: { es: "citas agendadas", en: "appointments booked" },
+      hora: "22:40",
+      asunto: { es: "un empaste roto en plena cena", en: "a broken filling over dinner" },
       quote: {
-        es: "«El asistente responde y agenda aunque la clínica esté cerrada. Cada mañana llegamos con la agenda llena.»",
-        en: "“The assistant replies and books even when the clinic is closed. Every morning we arrive to a full calendar.”",
+        es: "«Se le partió un empaste cenando y escribió sin esperar nada. El asistente le dijo a qué hora abrimos y le pasó el enlace para coger hueco. Yo me enteré desayunando.»",
+        en: "“A filling broke over dinner and they wrote, not expecting an answer. The assistant told them when we open and sent the booking link. I found out over breakfast.”",
       },
-      who: "Marta G.",
-      role: { es: "Clínica dental · Valencia", en: "Dental clinic · Valencia" },
-      initials: "MG",
+      who: { es: "Recepción", en: "Front desk" },
+      role: { es: "Clínica dental · Granada", en: "Dental clinic · Granada" },
     },
     {
-      metric: "0",
-      metricLabel: { es: "llamadas perdidas", en: "missed calls" },
+      hora: "14:20",
+      asunto: { es: "mesa para cuatro, con la sala llena", en: "a table for four, full house" },
       quote: {
-        es: "«Las reservas entran solas por WhatsApp, incluso en pleno servicio. Ya no perdemos mesas por no llegar al teléfono.»",
-        en: "“Bookings come in on their own via WhatsApp, even mid-service. We no longer lose tables because no one could pick up.”",
+        es: "«A esa hora aquí no mira el móvil ni el cocinero. Preguntaron por una mesa para cuatro y por algo sin gluten. Les contestó y les pasó el enlace de reservas mientras yo llevaba tres platos.»",
+        en: "“At that hour not even the chef looks at a phone. They asked for a table for four and something gluten-free. It answered and sent the booking link while I was carrying three plates.”",
       },
-      who: "Jordi R.",
-      role: { es: "Restaurante · Barcelona", en: "Restaurant · Barcelona" },
-      initials: "JR",
+      who: { es: "Sala", en: "Dining room" },
+      role: { es: "Restaurante · Málaga", en: "Restaurant · Málaga" },
     },
     {
-      metric: "×3",
-      metricLabel: { es: "visitas cualificadas", en: "qualified viewings" },
+      hora: "19:05",
+      asunto: { es: "un piso con ascensor", en: "a flat with a lift" },
       quote: {
-        es: "«La IA filtra a los curiosos y solo nos pasa compradores reales. Vamos a cada visita sabiendo qué busca el cliente.»",
-        en: "“The AI filters out window-shoppers and only passes us real buyers. We walk into every viewing knowing what the client wants.”",
+        es: "«Antes de pasarme a nadie pregunta zona, presupuesto y para cuándo. Cuando llamo yo, ya sé qué piso enseñar y cuál ni mencionar.»",
+        en: "“Before passing anyone on, it asks area, budget and when. By the time I call, I know which flat to show and which one not to mention.”",
       },
-      who: "Lucía M.",
-      role: { es: "Inmobiliaria · Madrid", en: "Real estate · Madrid" },
-      initials: "LM",
+      who: { es: "Oficina", en: "Agency desk" },
+      role: { es: "Inmobiliaria · Córdoba", en: "Real estate · Córdoba" },
     },
     {
-      metric: "−6h",
-      metricLabel: { es: "al día en teléfono", en: "a day on the phone" },
+      hora: "9:15",
+      asunto: { es: "un audio de dos minutos", en: "a two-minute voice note" },
       quote: {
-        es: "«La IA da presupuestos y cita para revisión sola. He recuperado casi la jornada entera para estar en el taller.»",
-        en: "“The AI quotes and books services on its own. I've won back almost a full day to be in the workshop.”",
+        es: "«Me mandan audios de dos minutos para contarme un ruido. El asistente se los escucha enteros, que ya es más de lo que hago yo, y me deja apuntado qué coche es, qué le pasa y desde cuándo.»",
+        en: "“People send me two-minute voice notes about a noise. The assistant listens to the whole thing, which is more than I do, and leaves me the car, the problem and since when.”",
       },
-      who: "Carlos D.",
-      role: { es: "Taller mecánico · Sevilla", en: "Auto workshop · Seville" },
-      initials: "CD",
+      who: { es: "Foso", en: "Inspection pit" },
+      role: { es: "Taller mecánico · Jaén", en: "Garage · Jaén" },
     },
     {
-      metric: "−70%",
-      metricLabel: { es: "ausencias a la cita", en: "no-shows" },
+      hora: "17:30",
+      asunto: { es: "cuánto cuestan unas mechas", en: "how much are highlights" },
       quote: {
-        es: "«Los recordatorios automáticos por WhatsApp cambiaron el salón. Casi nadie falta ya a su cita.»",
-        en: "“Automatic WhatsApp reminders changed the salon. Almost no one misses their appointment now.”",
+        es: "«Con un tinte entre manos no se toca el móvil. Preguntan cuánto cuestan unas mechas, les da el precio que yo le puse y el enlace para pedir hora. Yo sigo con el pincel.»",
+        en: "“You don't touch a phone with dye on your hands. They ask what highlights cost, it gives them the price I set and the link to book. I carry on with the brush.”",
       },
-      who: "Paula V.",
-      role: { es: "Peluquería · Bilbao", en: "Hair salon · Bilbao" },
-      initials: "PV",
+      who: { es: "Tocador", en: "Styling chair" },
+      role: { es: "Peluquería · Córdoba", en: "Hair salon · Córdoba" },
     },
     {
-      metric: "2×",
-      metricLabel: { es: "clientes nuevos", en: "new clients" },
+      hora: "8:05",
+      asunto: { es: "qué papeles hay que llevar", en: "which papers to bring" },
       quote: {
-        es: "«Ahora respondemos consultas al momento y hacemos seguimiento solos. El doble de altas sin ampliar el equipo.»",
-        en: "“We reply to queries instantly and follow up on our own. Twice the sign-ups without growing the team.”",
+        es: "«En plena campaña de la renta nos preguntan veinte veces al día qué papeles hay que traer. Le dimos la lista una vez. Ahora la repite el asistente, y no resopla.»",
+        en: "“In tax season we get asked twenty times a day which papers to bring. We gave it the list once. Now the assistant repeats it, and it never sighs.”",
       },
-      who: "Óscar T.",
-      role: { es: "Asesoría · Zaragoza", en: "Consultancy · Zaragoza" },
-      initials: "OT",
+      who: { es: "Despacho", en: "Office" },
+      role: { es: "Asesoría · Granada", en: "Tax advisers · Granada" },
     },
     {
-      metric: "+55%",
-      metricLabel: { es: "reservas online", en: "online bookings" },
+      hora: "23:10",
+      asunto: { es: "algo que no le habíamos enseñado", en: "something we hadn't taught it" },
       quote: {
-        es: "«Antes reservaban solo por teléfono y en horario de tienda. Ahora entran reservas a las once de la noche.»",
-        en: "“Before, people booked only by phone during shop hours. Now bookings come in at eleven at night.”",
+        es: "«Le preguntaron por un tratamiento del que no le habíamos hablado. No se lo inventó. Dijo que no lo sabía, ofreció lo que sí, y por la mañana lo leí y llamé yo.»",
+        en: "“They asked about a treatment we'd never mentioned to it. It didn't make anything up. It said it didn't know, offered what it did, and in the morning I read it and called them myself.”",
       },
-      who: "Nuria B.",
+      who: { es: "Cabina", en: "Treatment room" },
       role: { es: "Centro de estética · Málaga", en: "Beauty clinic · Málaga" },
-      initials: "NB",
     },
     {
-      metric: "−80%",
-      metricLabel: { es: "tiempo en presupuestos", en: "time on quotes" },
+      hora: "13:45",
+      asunto: { es: "la foto de un baño", en: "a photo of a bathroom" },
       quote: {
-        es: "«Los presupuestos salían en dos días y ahora en dos minutos. Cerramos obras que antes se nos escapaban.»",
-        en: "“Quotes used to take two days, now they take two minutes. We close jobs that used to slip away.”",
+        es: "«Mandan la foto del baño y poco más. El asistente pregunta medidas, zona y para cuándo. Cuando voy a la visita ya llevo el presupuesto medio pensado.»",
+        en: "“They send a photo of the bathroom and not much else. The assistant asks for measurements, area and when. By the time I visit, the quote is half worked out.”",
       },
-      who: "Iván S.",
-      role: { es: "Reformas · Murcia", en: "Home renovations · Murcia" },
-      initials: "IS",
+      who: { es: "Obra", en: "On site" },
+      role: { es: "Reformas · Jaén", en: "Home renovations · Jaén" },
     },
     {
-      metric: "4,9★",
-      metricLabel: { es: "valoración media", en: "average rating" },
+      hora: "21:50",
+      asunto: { es: "las tarifas, un domingo", en: "prices, on a Sunday" },
       quote: {
-        es: "«La IA pide la reseña justo después de la clase, cuando el cliente está contento. Subimos de 4,2 a 4,9.»",
-        en: "“The AI asks for the review right after class, while the client is happy. We went from 4.2 to 4.9.”",
+        es: "«Los domingos por la noche todo el mundo decide ponerse en forma. Les da tarifas y horarios en el momento, antes de que llegue el lunes y se les pase.»",
+        en: "“On Sunday nights everyone decides to get in shape. It sends prices and timetables on the spot, before Monday comes and the feeling passes.”",
       },
-      who: "Elena P.",
-      role: { es: "Gimnasio · Valladolid", en: "Gym · Valladolid" },
-      initials: "EP",
+      who: { es: "Mostrador", en: "Counter" },
+      role: { es: "Gimnasio · Jaén", en: "Gym · Jaén" },
     },
-  ],
+  ] as { hora: string; asunto: S; quote: S; who: S; role: S }[],
 };
 
 export const plans = {
@@ -534,14 +511,14 @@ export const plans = {
     en: "Pick where to start. You expand once the previous step already pays for itself.",
   },
   body: {
-    es: "Sin permanencia y sin letra pequeña: la mitad al empezar y el resto cuando esté funcionando.",
-    en: "No lock-in and no fine print: half upfront and the rest once it is running.",
+    es: "La mitad al empezar y el resto cuando esté funcionando. La mensualidad es el mantenimiento. Si un día la dejas, la IA sigue contestando, solo que ya no se actualiza. Precios sin IVA.",
+    en: "Half upfront, the rest once it's running. The monthly fee is maintenance. If you ever drop it, the AI keeps answering, it just stops being updated. Prices exclude VAT.",
   },
-  featuredLabel: { es: "El que más se vende", en: "Most chosen" },
+  featuredLabel: { es: "El que recomendamos", en: "Our pick" },
   cta: { es: "Empezar por aquí", en: "Start here" },
   note: {
-    es: "Precios de arranque para pyme, sin permanencia. El 50 % se abona al empezar. Las comparaciones toman como referencia lo que le cuesta a una empresa un empleado a jornada completa con el salario mínimo: más de 22.500 € al año.",
-    en: "Starting prices for small businesses, no lock-in. 50 % is paid upfront. Comparisons use what one full-time minimum-wage employee costs a company: over €22,500 a year.",
+    es: "Precios de arranque para pyme, sin IVA y sin permanencia. Las comparaciones son con la mensualidad, sin contar el arranque. La persona contratada es a jornada completa y con el salario mínimo, que a una empresa le cuesta más de 22.500 € al año.",
+    en: "Starting prices for small businesses, excluding VAT, no lock-in. Comparisons use the monthly fee, not the setup. The hire is full-time on minimum wage, which costs a company over €22,500 a year.",
   },
   items: [
     {
@@ -552,19 +529,19 @@ export const plans = {
       monthlyNum: 149,
       monthly: { es: "+ 149 €/mes", en: "+ €149/mo" },
       anchor: {
-        es: "Menos de 5 € al día: la décima parte de lo que cuesta tener a alguien contratado.",
-        en: "Under €5 a day: a tenth of what having one employee costs you.",
+        es: "La mensualidad sale a menos de 5 € al día. Un menú del día cuesta más del doble.",
+        en: "The monthly fee comes to under €5 a day. A set lunch costs more than twice that.",
       },
       tagline: {
         es: "Para el negocio local que arranca de cero en digital.",
         en: "For the local business starting digital from scratch.",
       },
       featured: false,
-      waMsg: "Hola, me interesa el paquete Despegue",
+      waMsg: { es: "Hola, me interesa el paquete Despegue", en: "Hi, I'm interested in the Take-off plan" },
       features: [
         { es: "Radiografía Digital completa", en: "Full Digital X-Ray" },
-        { es: "Landing publicada y funcionando", en: "Landing page live and working" },
-        { es: "Ficha de Google Business optimizada", en: "Optimised Google Business profile" },
+        { es: "Web de una página, publicada y funcionando", en: "One-page website, live and working" },
+        { es: "Tu ficha de Google, puesta al día", en: "Your Google profile, brought up to date" },
         { es: "Mantenimiento e informe mensual", en: "Maintenance and monthly report" },
       ],
     },
@@ -576,18 +553,18 @@ export const plans = {
       monthlyNum: 390,
       monthly: { es: "+ 390 €/mes", en: "+ €390/mo" },
       anchor: {
-        es: "Una quinta parte de lo que cuesta contratar a una persona a jornada completa.",
-        en: "A fifth of what hiring one full-time person costs you.",
+        es: "La mensualidad es, más o menos, la quinta parte de lo que cuesta contratar a una persona a jornada completa.",
+        en: "The monthly fee is roughly a fifth of what a full-time hire costs you.",
       },
       tagline: {
         es: "El sistema completo: web, asistente y medición.",
         en: "The complete system: site, assistant and measurement.",
       },
       featured: true,
-      waMsg: "Hola, me interesa el paquete Motor",
+      waMsg: { es: "Hola, me interesa el paquete Motor", en: "Hi, I'm interested in the Engine plan" },
       features: [
         { es: "Todo lo del paquete Despegue", en: "Everything in Take-off" },
-        { es: "Web completa, no solo una landing", en: "Full website, not just a landing page" },
+        { es: "Web completa, con varias secciones", en: "Full website with several sections" },
         { es: "Recepcionista IA 24/7 afinada a tu negocio", en: "24/7 AI Receptionist tuned to your business" },
         { es: "Medición y panel de resultados", en: "Measurement and results dashboard" },
       ],
@@ -600,7 +577,7 @@ export const plans = {
       monthlyNum: 1200,
       monthly: { es: "+ 1.200 €/mes", en: "+ €1,200/mo" },
       anchor: {
-        es: "Una sola persona a salario mínimo le cuesta a tu empresa cerca de 1.900 € al mes.",
+        es: "Una sola persona con el salario mínimo le cuesta a tu empresa cerca de 1.900 € al mes.",
         en: "A single minimum-wage hire costs your company close to €1,900 a month.",
       },
       tagline: {
@@ -608,12 +585,12 @@ export const plans = {
         en: "Your AI department, without hiring anyone.",
       },
       featured: false,
-      waMsg: "Hola, me interesa el paquete Socio IA",
+      waMsg: { es: "Hola, me interesa el paquete Socio IA", en: "Hi, I'm interested in the AI Partner plan" },
       features: [
         { es: "Todo lo del paquete Motor", en: "Everything in Engine" },
         { es: "Fábrica de Contenido: 12 vídeos al mes", en: "Content Factory: 12 videos a month" },
         { es: "Una Herramienta a Medida cada trimestre", en: "One Custom Tool every quarter" },
-        { es: "Reunión estratégica mensual", en: "Monthly strategy meeting" },
+        { es: "Una reunión al mes para decidir lo siguiente", en: "A monthly meeting to decide what comes next" },
       ],
     },
   ],
@@ -621,58 +598,76 @@ export const plans = {
 
 export const faq = {
   eyebrow: { es: "08 — Preguntas frecuentes", en: "08 — FAQ" },
-  title: { es: "Lo que suelen preguntarnos.", en: "What people usually ask us." },
+  title: { es: "Lo que conviene preguntar antes de firmar.", en: "What's worth asking before you sign." },
   items: [
     {
-      q: { es: "¿Necesito conocimientos técnicos?", en: "Do I need technical skills?" },
+      q: { es: "¿Tengo que saber de informática?", en: "Do I need to be technical?" },
       a: {
-        es: "Ninguno. Nos encargamos de todo: diseño, configuración, integraciones y mantenimiento. Tú solo recibes los resultados.",
-        en: "None at all. We handle everything: design, setup, integrations and maintenance. You just receive the results.",
+        es: "No. Si sabes usar WhatsApp, ya sabes usar esto. Lo montamos nosotros y te enseñamos a manejarlo en una sesión que queda grabada, por si luego se te olvida.",
+        en: "No. If you can use WhatsApp, you can use this. We build it and show you how to run it in a session we record, in case you forget later.",
       },
     },
     {
       q: { es: "¿Cuánto tarda en estar listo?", en: "How long does it take?" },
       a: {
-        es: "Depende del alcance, pero la mayoría de proyectos están en marcha entre 2 y 4 semanas.",
-        en: "It depends on the scope, but most projects are up and running within 2 to 4 weeks.",
+        es: "Entre dos y cuatro semanas, según lo que haya que montar. Cada tres días te escribimos para contarte por dónde vamos, aunque no haya novedades.",
+        en: "Two to four weeks, depending on what there is to build. Every three days we message you to say where things stand, even when there's no news.",
       },
     },
     {
-      q: { es: "¿Funciona con WhatsApp?", en: "Does it work with WhatsApp?" },
+      q: { es: "¿Usa mi WhatsApp de siempre?", en: "Does it use my usual WhatsApp?" },
       a: {
-        es: "Sí, es el canal principal. Tu asistente atiende, responde y agenda directamente por WhatsApp, además de tu web.",
-        en: "Yes, it's the main channel. Your assistant serves, replies and books directly on WhatsApp, as well as on your site.",
+        es: "Usa el del negocio, nunca el tuyo personal. Si hoy lo llevas todo en el mismo, te ayudamos a sacar un número aparte. Entiende mensajes, notas de voz y fotos.",
+        en: "It uses the business one, never your personal number. If everything runs on the same number today, we help you set up a separate one. It understands messages, voice notes and photos.",
       },
     },
     {
-      q: { es: "¿Hay permanencia?", en: "Is there a lock-in?" },
+      q: { es: "¿También coge el teléfono?", en: "Does it pick up the phone too?" },
       a: {
-        es: "No. Trabajamos por resultados; si algo no aporta, se ajusta o se retira.",
-        en: "No. We work for results; if something isn't adding value, we adjust or remove it.",
+        es: "No, solo contesta por escrito. Lo que sí puedes hacer es dar tu WhatsApp en el contestador y en tu ficha de Google, para que quien no te pille te escriba.",
+        en: "No, it only answers in writing. What you can do is give your WhatsApp in your voicemail message and on your Google profile, so whoever misses you writes instead.",
+      },
+    },
+    {
+      q: { es: "¿Se nota que es una IA?", en: "Can people tell it's an AI?" },
+      a: {
+        es: "Lo dice al saludar y sigue a lo suyo, sin darle más importancia. Habla como tú le enseñes, y si alguien prefiere una persona, entras tú desde el panel.",
+        en: "It says so when it says hello and gets on with it, no fuss. It talks the way you teach it to, and if someone would rather have a person, you step in from the panel.",
+      },
+    },
+    {
+      q: { es: "¿Y si le preguntan algo que no sabe?", en: "What if they ask something it doesn't know?" },
+      a: {
+        es: "Lo dice y ofrece lo que sí sabe. Los precios salen de una lista que apruebas tú, así que no improvisa tarifas ni descuentos.",
+        en: "It says so and offers what it does know. Prices come from a list you approve, so it won't improvise rates or discounts.",
+      },
+    },
+    {
+      q: { es: "¿Qué paga la mensualidad? ¿Y si la dejo?", en: "What does the monthly fee cover? What if I drop it?" },
+      a: {
+        es: "Paga el mantenimiento. Lo vigilamos, lo ajustamos, te mandamos un informe al mes y lo renovamos cuando sale algo mejor. No hay permanencia, y si la dejas la IA sigue funcionando en tus cuentas, solo que ya no se actualiza.",
+        en: "It covers maintenance. We keep an eye on it, tune it, send you a monthly report and upgrade it when something better comes out. There's no lock-in, and if you drop it the AI keeps running on your accounts, it just stops being updated.",
+      },
+    },
+    {
+      q: { es: "¿El precio lo incluye todo?", en: "Does the price cover everything?" },
+      a: {
+        es: "El trabajo, sí. Aparte van el IVA y lo que consume el asistente, que es un servidor y el saldo de la IA. Son entre 10 y 25 € al mes, a tu nombre y en tu factura, y te lo damos por escrito antes de empezar.",
+        en: "The work, yes. VAT and what the assistant uses are separate, which is a server and AI credit. That's roughly €10-25 a month, in your name and on your bill, and you get it in writing before we start.",
       },
     },
     {
       q: { es: "¿Y si ya tengo una web?", en: "What if I already have a website?" },
       a: {
-        es: "Perfecto. La integramos con la IA y las automatizaciones, o la renovamos si hace falta.",
-        en: "Perfect. We integrate it with AI and automations, or refresh it if needed.",
+        es: "Se queda. Le ponemos el botón que abre tu WhatsApp y listo. Si creemos que pide una reforma te lo decimos, pero eso lo decides tú.",
+        en: "It stays. We add the button that opens your WhatsApp and that's it. If we think it needs a rebuild we'll tell you, but that's your call.",
       },
     },
     {
-      q: {
-        es: "¿El precio lo incluye todo?",
-        en: "Does the price cover everything?",
-      },
+      q: { es: "¿Qué pasa con los datos de mis clientes?", en: "What about my customers' data?" },
       a: {
-        es: "El trabajo sí. Aparte quedan los servicios externos que consume tu asistente —servidor y saldo de IA, del orden de 10 a 25 € al mes— que van a tu nombre y a tu factura. Lo dejamos por escrito antes de empezar, nunca como sorpresa.",
-        en: "The work, yes. Separate from that are the external services your assistant consumes — server and AI credit, roughly €10-25 a month — billed in your name. We put it in writing before starting, never as a surprise.",
-      },
-    },
-    {
-      q: { es: "¿Qué pasa con mis datos?", en: "What about my data?" },
-      a: {
-        es: "Se quedan en tus herramientas y en tu cuenta. Nosotros solo conectamos las piezas y firmamos lo que necesites por escrito.",
-        en: "They stay in your tools and your account. We only connect the pieces, and we'll sign whatever you need in writing.",
+        es: "Se quedan en tus cuentas, a tu nombre. Antes de tocar nada firmamos contigo el contrato de tratamiento de datos que pide la ley.",
+        en: "It stays in your accounts, in your name. Before touching anything we sign the data-processing agreement the law requires.",
       },
     },
   ],
@@ -684,42 +679,36 @@ export const contact = {
     en: "Tell us what is falling through the cracks.",
   },
   body: {
-    es: "La llamada que no coges, el presupuesto que tarda dos días, el WhatsApp que nadie ve hasta la noche. Escríbelo aquí y te decimos si tiene arreglo. Respondemos hoy.",
-    en: "The call you miss, the quote that takes two days, the WhatsApp nobody sees until the evening. Write it here and we will tell you if it is fixable. We answer today.",
+    es: "La llamada que no coges, el presupuesto que tarda dos días, el WhatsApp que nadie ve hasta la noche. Escríbelo aquí y te decimos si tiene arreglo. Respondemos el mismo día.",
+    en: "The call you miss, the quote that takes two days, the WhatsApp nobody sees until the evening. Write it here and we'll tell you if it can be fixed. We answer the same day.",
   },
-  waMsg: "Hola, quiero información",
+  waMsg: { es: "Hola, quiero información", en: "Hi, I'd like some information" },
   perks: [
     { es: "Respuesta el mismo día", en: "Same-day reply" },
     { es: "Consulta gratuita", en: "Free consultation" },
   ] as S[],
   form: {
     name: { es: "Nombre", en: "Name" },
-    namePlaceholder: { es: "Marta García", en: "Marta García" },
+    namePlaceholder: { es: "¿Cómo te llamamos?", en: "What should we call you?" },
     business: { es: "Negocio", en: "Business" },
     businessPlaceholder: {
-      es: "Clínica dental · Valencia",
-      en: "Dental clinic · Valencia",
+      es: "Taller, clínica, peluquería… lo que sea",
+      en: "Garage, clinic, salon… whatever it is",
     },
     phone: { es: "Teléfono", en: "Phone" },
+    phonePlaceholder: {
+      es: "Para llamarte, no para perseguirte",
+      en: "To call you, not to chase you",
+    },
     need: { es: "¿Qué necesitas?", en: "What do you need?" },
     needPlaceholder: {
-      es: "Quiero automatizar las reservas por WhatsApp…",
-      en: "I want to automate WhatsApp bookings…",
+      es: "Cuéntalo mal. Ya lo ordenamos nosotros.",
+      en: "Say it badly. We sort it out.",
     },
     submitWa: { es: "Enviar por WhatsApp", en: "Send via WhatsApp" },
-    submitMail: { es: "Enviar por email", en: "Send by email" },
     hint: {
-      es: "Elige WhatsApp o email. No compartimos tus datos.",
-      en: "Choose WhatsApp or email. We never share your data.",
-    },
-    sending: { es: "Enviando…", en: "Sending…" },
-    sent: {
-      es: "¡Recibido! Te respondemos hoy mismo.",
-      en: "Got it! We'll reply today.",
-    },
-    error: {
-      es: "No se pudo enviar. Escríbenos por WhatsApp y lo vemos.",
-      en: "Couldn't send. Message us on WhatsApp instead.",
+      es: "Te contestamos por el mismo WhatsApp. Tus datos, solo para eso.",
+      en: "We reply on that same WhatsApp. Your details are only used for that.",
     },
     needName: {
       es: "Dinos al menos tu nombre para poder responderte.",
@@ -730,34 +719,34 @@ export const contact = {
 
 export const privacy = {
   title: { es: "Política de privacidad", en: "Privacy policy" },
-  updated: { es: "Última actualización: agosto de 2026.", en: "Last updated: August 2026." },
+  updated: { es: "Última actualización: diciembre de 2026.", en: "Last updated: December 2026." },
   blocks: [
     {
       h: { es: "Responsable del tratamiento.", en: "Data controller." },
       p: {
-        es: `${BRAND.name} (impulsoia.io). Contacto: ${BRAND.email} · ${BRAND.phonePretty}.`,
-        en: `${BRAND.name} (impulsoia.io). Contact: ${BRAND.email} · ${BRAND.phonePretty}.`,
+        es: `${BRAND.name} (impulsoia.io). WhatsApp y teléfono: ${BRAND.phonePretty}. Correo: ${BRAND.email}.`,
+        en: `${BRAND.name} (impulsoia.io). WhatsApp and phone: ${BRAND.phonePretty}. Email: ${BRAND.email}.`,
       },
     },
     {
       h: { es: "Datos que recogemos.", en: "Data we collect." },
       p: {
-        es: "Únicamente los que nos facilitas a través del formulario de contacto o al escribirnos: nombre, negocio, teléfono y tu mensaje. Esta web no usa cookies de rastreo ni herramientas de analítica publicitaria.",
-        en: "Only what you provide via the contact form or when you write to us: name, business, phone and your message. This site uses no tracking cookies or advertising analytics.",
+        es: "Los que nos das tú al escribirnos: nombre, negocio, teléfono y tu mensaje. El formulario no guarda nada en la web: prepara el mensaje, lo abre en tu WhatsApp y nos llega cuando le das a enviar. Además, para saber cuánta gente entra y qué botones se usan, medimos las visitas con Umami, una herramienta que no pone cookies ni guarda tu dirección IP en sus estadísticas. No hay cookies de rastreo ni publicidad.",
+        en: "What you give us when you write to us: name, business, phone and your message. The form stores nothing on the site: it prepares the message, opens it in your WhatsApp, and it reaches us when you hit send. We also measure visits with Umami, to know how many people come in and which buttons get used. It sets no cookies and does not store your IP address in its statistics. There are no tracking cookies and no advertising.",
       },
     },
     {
       h: { es: "Finalidad y base legal.", en: "Purpose and legal basis." },
       p: {
-        es: "Usamos tus datos exclusivamente para responder a tu consulta y, si lo solicitas, preparar una propuesta. La base legal es tu consentimiento al enviar el formulario (art. 6.1.a RGPD).",
-        en: "We use your data solely to answer your enquiry and, if you request it, prepare a proposal. The legal basis is your consent when submitting the form (Art. 6.1.a GDPR).",
+        es: "Usamos tus datos exclusivamente para responder a tu consulta y, si lo solicitas, preparar una propuesta. La base legal es tu consentimiento al enviarnos el mensaje (art. 6.1.a RGPD). Las estadísticas de visitas las usamos por interés legítimo, para saber si la web sirve (art. 6.1.f RGPD).",
+        en: "We use your data solely to answer your enquiry and, if you request it, prepare a proposal. The legal basis is your consent when you send us the message (Art. 6.1.a GDPR). We use the visit statistics on the basis of legitimate interest, to know whether the site is useful (Art. 6.1.f GDPR).",
       },
     },
     {
       h: { es: "Destinatarios.", en: "Recipients." },
       p: {
-        es: "Si eliges «Enviar por email», el mensaje se transmite mediante Web3Forms (proveedor de envío de formularios) hasta nuestro buzón. Si eliges WhatsApp, la conversación se rige además por la política de privacidad de WhatsApp. No vendemos ni cedemos tus datos a terceros con fines comerciales.",
-        en: "If you choose “Send by email”, the message is delivered via Web3Forms (a form-delivery provider) to our inbox. If you choose WhatsApp, the conversation is also governed by WhatsApp's privacy policy. We never sell or share your data with third parties for commercial purposes.",
+        es: "Tu mensaje nos llega por WhatsApp, así que la conversación se rige además por la política de privacidad de WhatsApp. La web está alojada en Netlify y las estadísticas las guarda Umami. No vendemos ni cedemos tus datos a terceros con fines comerciales.",
+        en: "Your message reaches us through WhatsApp, so the conversation is also governed by WhatsApp's privacy policy. The site is hosted by Netlify and the statistics are kept by Umami. We never sell or share your data with third parties for commercial purposes.",
       },
     },
     {
@@ -770,8 +759,8 @@ export const privacy = {
     {
       h: { es: "Tus derechos.", en: "Your rights." },
       p: {
-        es: `Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a ${BRAND.email}. También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).`,
-        en: `You may exercise your rights of access, rectification, erasure, objection, restriction and portability by writing to ${BRAND.email}. You may also lodge a complaint with the Spanish Data Protection Agency (aepd.es).`,
+        es: `Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiéndonos por WhatsApp al ${BRAND.phonePretty} o a ${BRAND.email}. También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).`,
+        en: `You may exercise your rights of access, rectification, erasure, objection, restriction and portability by writing to us on WhatsApp at ${BRAND.phonePretty} or at ${BRAND.email}. You may also lodge a complaint with the Spanish Data Protection Agency (aepd.es).`,
       },
     },
   ],
@@ -784,7 +773,7 @@ export const footer = {
   },
   closing: {
     es: "Hecho en Jaén, para negocios que ya funcionan.",
-    en: "Made in Jaen, for businesses that already work.",
+    en: "Made in Jaén, for businesses that already work.",
   },
 };
 
@@ -799,25 +788,18 @@ export const floatingCta = {
     es: "Ir al formulario y pedir la Radiografía Digital",
     en: "Go to the form and request the Digital X-Ray",
   },
-  prefill: "Hola, quiero mi Radiografía Digital gratuita",
+  prefill: { es: "Hola, quiero mi Radiografía Digital gratuita", en: "Hi, I'd like my free Digital X-Ray" },
 };
 
 /**
  * AVISO LEGAL — exigido por el art. 10 de la LSSI-CE a todo sitio que ofrezca
  * servicios por internet en España.
- *
- * OJO antes de publicar: esto declara públicamente actividad económica. Conviene
- * tener hecha el alta en Hacienda (modelo 036/037) antes de subirlo. El alta es
- * gratuita; publicar esto sin ella deja constancia indexada de la actividad.
- *
- * PENDIENTE al darse de alta: añadir el NIF y el domicilio completo. La ley pide
- * ambos. Se quitaron a proposito hasta tener el alta hecha y el dato correcto.
  */
 export const legal = {
   title: { es: "Aviso legal", en: "Legal notice" },
   updated: {
-    es: "Última actualización: agosto de 2026.",
-    en: "Last updated: August 2026.",
+    es: "Última actualización: diciembre de 2026.",
+    en: "Last updated: December 2026.",
   },
   blocks: [
     {
@@ -830,15 +812,15 @@ export const legal = {
     {
       h: { es: "Contacto.", en: "Contact." },
       p: {
-        es: "Correo electrónico: contacto@impulsoia.io · Teléfono y WhatsApp: +34 629 453 168. Puedes escribir por cualquiera de los dos canales y respondemos el mismo día.",
-        en: "Email: contacto@impulsoia.io · Phone and WhatsApp: +34 629 453 168. Write through either channel and we reply the same day.",
+        es: `WhatsApp y teléfono: ${BRAND.phonePretty}. Es por donde atendemos, y respondemos el mismo día. Correo electrónico: ${BRAND.email}.`,
+        en: `WhatsApp and phone: ${BRAND.phonePretty}. That is where we take enquiries, and we reply the same day. Email: ${BRAND.email}.`,
       },
     },
     {
       h: { es: "Actividad.", en: "Activity." },
       p: {
-        es: "Implantación de soluciones de inteligencia artificial y automatización en pequeños negocios: asistentes de atención por WhatsApp y web, páginas web comerciales, automatización de procesos, producción de contenido y desarrollo de herramientas a medida.",
-        en: "Implementation of artificial intelligence and automation in small businesses: WhatsApp and web assistants, commercial websites, process automation, content production and custom tool development.",
+        es: "Instalación de inteligencia artificial y automatización en pequeños negocios: asistentes de atención por WhatsApp, páginas web comerciales, automatización de procesos, producción de contenido y desarrollo de herramientas a medida.",
+        en: "Installation of artificial intelligence and automation in small businesses: WhatsApp assistants, commercial websites, process automation, content production and custom tool development.",
       },
     },
     {
@@ -849,10 +831,10 @@ export const legal = {
       },
     },
     {
-      h: { es: "Sobre los ejemplos por sector.", en: "About the sector examples." },
+      h: { es: "Sobre los ejemplos.", en: "About the examples." },
       p: {
-        es: "Los casos que aparecen en este sitio son ejemplos ilustrativos de lo que estos servicios pueden resolver en cada tipo de negocio. No corresponden a clientes concretos ni a resultados auditados, y no deben interpretarse como una garantía de resultado.",
-        en: "The cases shown on this site are illustrative examples of what these services can solve for each type of business. They do not correspond to specific clients or audited results, and should not be read as a guarantee of outcome.",
+        es: "Las escenas de la sección «Ejemplos», los resguardos de muestra y los ejemplos por sector son simulaciones de lo que estos servicios pueden resolver en cada tipo de negocio. No corresponden a clientes reales ni a resultados medidos, y no deben interpretarse como una garantía de resultado.",
+        en: "The scenes in the “Examples” section, the sample receipts and the sector examples are simulations of what these services can solve for each type of business. They do not correspond to real clients or measured results, and should not be read as a guarantee of outcome.",
       },
     },
     {

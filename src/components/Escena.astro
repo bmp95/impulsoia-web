@@ -1,0 +1,23 @@
+---
+/**
+ * El hueco donde imprime la prensa, con el botón de parada.
+ *
+ * El hueco está vacío a propósito: la pieza la dibuja fondos.ts en el lienzo
+ * que cubre toda la sección, y toma de aquí el sitio y el tamaño. Sin JS o sin
+ * gráfica no ocupa nada (ver «LA PRENSA» en global.css).
+ */
+import { ta } from "../lib/i18n";
+
+const { class: clase } = Astro.props as { class?: string };
+---
+
+<div class:list={["escena", clase]}>
+  <div data-escena class="escena-hueco" aria-hidden="true"></div>
+  <button type="button" data-parar aria-pressed="false" hidden class="escena-parar">
+    <span class="visually-hidden" {...ta({ es: "Parar la animación", en: "Pause the animation" })}>Parar la animación</span>
+    <svg viewBox="0 0 12 12" aria-hidden="true">
+      <path class="en-marcha" d="M2 1h3v10H2zM7 1h3v10H7z" />
+      <path class="en-pausa" d="M2.5 1 10.5 6l-8 5z" />
+    </svg>
+  </button>
+</div>

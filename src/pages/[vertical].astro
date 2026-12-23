@@ -111,7 +111,7 @@ const schema = {
   ],
 };
 
-const fonts = ["/fonts/schibsted-latin.woff2", "/fonts/instrument.woff2", "/fonts/plexmono.woff2"];
+const fonts = ["/fonts/archivo-latin.woff2", "/fonts/plexmono.woff2"];
 ---
 
 <!doctype html>
@@ -126,16 +126,17 @@ const fonts = ["/fonts/schibsted-latin.woff2", "/fonts/instrument.woff2", "/font
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href={url} />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/favicon.png" />
-    <meta name="theme-color" content="#080b14" />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+    <link rel="icon" type="image/svg+xml" href="/favicon-v2.svg" />
+    <link rel="apple-touch-icon" href="/favicon-v2.png" />
+    <meta name="theme-color" content="#f2efe8" />
 
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content={BRAND.name} />
     <meta property="og:title" content={metaTitulo} />
     <meta property="og:description" content={metaDescripcion} />
     <meta property="og:url" content={url} />
-    <meta property="og:image" content={`${BRAND.site}og-image.png`} />
+    <meta property="og:image" content={`${BRAND.site}og-image-v2.png`} />
     <meta property="og:locale" content="es_ES" />
     <meta name="twitter:card" content="summary_large_image" />
 
@@ -153,11 +154,11 @@ const fonts = ["/fonts/schibsted-latin.woff2", "/fonts/instrument.woff2", "/font
   <body id="top">
     <a href="#contenido" class="skip-link">Saltar al contenido</a>
 
-    <div class="aurora" aria-hidden="true"><div class="aurora-glow"></div></div>
+    <div class="aurora" aria-hidden="true"><canvas data-filigrana class="prensa"></canvas></div>
     <div class="grain" aria-hidden="true"></div>
     <div data-progress class="progress" aria-hidden="true"></div>
 
-    <Nav />
+    <Nav interior />
 
     <main id="contenido" class="relative z-10">
       {esCiudad ? <PaginaCiudad c={props.c} /> : <PaginaSector v={props.v} />}
@@ -166,7 +167,7 @@ const fonts = ["/fonts/schibsted-latin.woff2", "/fonts/instrument.woff2", "/font
     </main>
 
     <div class="relative z-10">
-      <Footer />
+      <Footer interior />
     </div>
 
     <FloatingCta />

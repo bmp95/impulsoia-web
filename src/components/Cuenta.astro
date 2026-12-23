@@ -1,0 +1,127 @@
+---
+/**
+ * «Haz la cuenta»: la calculadora de lo que se va sin verse.
+ *
+ * Es persuasiva porque los números los pone el visitante, no nosotros. No hay
+ * ninguna cifra inventada: dos deslizadores y una multiplicación a la vista.
+ * La hipótesis (cada mensaje sin contestar era un cliente) va escrita en el
+ * propio impreso. Habla de mensajes y no de llamadas porque el asistente contesta
+ * por escrito y no coge el teléfono; los atributos `data-c-llamadas` se conservan
+ * para no renombrarlos en app.ts.
+ */
+import { aria, pre, ta } from "../lib/i18n";
+
+const t = {
+  eyebrow: { es: "Anexo · Tu cuenta, con tus números", en: "Annex · Your maths, your numbers" },
+  titleA: { es: "Lo que se va", en: "What walks out" },
+  titleB: { es: "sin que lo veas.", en: "without you seeing it." },
+  body: {
+    es: "Mueve los dos cursores y ponle tus números. Nosotros solo multiplicamos.",
+    en: "Move the two sliders and put in your own numbers. We only do the multiplying.",
+  },
+  llamadas: { es: "Mensajes sin contestar a la semana", en: "Unanswered messages per week" },
+  ticket: { es: "Lo que te deja un cliente de media", en: "What an average customer leaves you" },
+  linea1a: { es: "mensajes", en: "messages" },
+  linea1b: { es: "× 4,3 semanas", en: "× 4.3 weeks" },
+  linea1c: { es: "clientes al mes", en: "customers a month" },
+  linea2b: { es: "clientes ×", en: "customers ×" },
+  linea2c: { es: "al mes", en: "a month" },
+  total: { es: "Al año", en: "A year" },
+  sello: { es: "Se va solo", en: "Walks out" },
+  nota: {
+    es: "Suponemos que cada mensaje sin contestar era un cliente, y no siempre lo es. En la Radiografía te preguntamos por los tuyos y hacemos la cuenta en serio. Es gratis.",
+    en: "We assume every unanswered message was a customer, and it isn't always. In the X-Ray we ask about yours and do the maths properly. It's free.",
+  },
+  cta: { es: "Quiero la cuenta de verdad", en: "I want the real count" },
+  prefill: {
+    es: "He hecho la cuenta en la web y quiero la Radiografía Digital gratuita.",
+    en: "I did the maths on your website and I want the free Digital X-Ray.",
+  },
+};
+---
+
+<section id="cuenta" class="relative px-[clamp(18px,5vw,48px)] py-[clamp(52px,7vh,92px)]">
+  <div class="mx-auto grid max-w-[1180px] items-start gap-[clamp(32px,4vw,64px)] lg:grid-cols-[0.9fr_1.1fr]">
+    <div>
+      <span class="eyebrow reveal" {...ta(t.eyebrow)}>{t.eyebrow.es}</span>
+      <h2 class="display reveal mt-4 text-[clamp(34px,4.4vw,58px)]" style="--d:80ms">
+        <span {...ta(t.titleA)}>{t.titleA.es}</span>{" "}
+        <span class="gradtext" {...ta(t.titleB)}>{t.titleB.es}</span>
+      </h2>
+      <p class="reveal mt-7 max-w-[440px] text-[17px] leading-[1.65] text-muted" style="--d:140ms" {...ta(t.body)}>
+        {t.body.es}
+      </p>
+
+      <div class="reveal mt-10 flex flex-col gap-9" style="--d:200ms">
+        <label class="block">
+          <span class="flex items-baseline justify-between gap-4">
+            <span class="campo" {...ta(t.llamadas)}>{t.llamadas.es}</span>
+            <span class="display text-[28px] tabular-nums" data-c-out-llamadas>5</span>
+          </span>
+          <input data-c-llamadas type="range" min="0" max="40" step="1" value="5" class="rango mt-4" {...aria(t.llamadas)} />
+          <span class="mt-2 flex justify-between font-mono text-[10.5px] tracking-[0.1em] text-muted"><span>0</span><span>40</span></span>
+        </label>
+
+        <label class="block">
+          <span class="flex items-baseline justify-between gap-4">
+            <span class="campo" {...ta(t.ticket)}>{t.ticket.es}</span>
+            <span class="display text-[28px] tabular-nums" data-c-out-ticket>60 €</span>
+          </span>
+          <input data-c-ticket type="range" min="10" max="500" step="5" value="60" class="rango mt-4" {...aria(t.ticket)} />
+          <span class="mt-2 flex justify-between font-mono text-[10.5px] tracking-[0.1em] text-muted"><span>10 €</span><span>500 €</span></span>
+        </label>
+      </div>
+    </div>
+
+    {/* El impreso con la cuenta */}
+    <div class="reveal crops relative" style="--d:160ms" data-cuenta>
+      <div class="glass glass-strong relative bg-card" data-c-paper>
+        <div class="band flex items-center justify-between px-5 py-3 font-mono text-[11.5px] tracking-[0.12em]">
+          <span {...ta({ es: "Cuenta rápida", en: "Quick count" })}>Cuenta rápida</span>
+          <span class="text-accent">Nº 0002</span>
+        </div>
+
+        <div class="px-5 py-2 font-mono text-[14px] sm:px-7 sm:text-[15px]">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-edge py-4">
+            <span class="text-dim">
+              <b class="font-semibold text-ink" data-c-out-llamadas>5</b>
+              <span {...ta(t.linea1a)}>{t.linea1a.es}</span>
+              <span class="text-muted" {...ta(t.linea1b)}>{t.linea1b.es}</span>
+            </span>
+            <span><b class="font-semibold" data-c-out-clientes>22</b> <span class="text-muted" {...ta(t.linea1c)}>{t.linea1c.es}</span></span>
+          </div>
+
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-edge py-4">
+            <span class="text-dim">
+              <b class="font-semibold text-ink" data-c-out-clientes>22</b>
+              <span {...ta(t.linea2b)}>{t.linea2b.es}</span>
+              <b class="font-semibold text-ink" data-c-out-ticket>60 €</b>
+            </span>
+            <span><b class="font-semibold" data-c-out-mes>1.300 €</b> <span class="text-muted" {...ta(t.linea2c)}>{t.linea2c.es}</span></span>
+          </div>
+
+          <div class="relative flex items-end justify-between gap-4 pt-8 pb-6 max-sm:pt-16">
+            <span class="campo" {...ta(t.total)}>{t.total.es}</span>
+            <span class="display text-[clamp(38px,4.6vw,62px)] leading-none text-accent tabular-nums" data-c-out-anio>15.600 €</span>
+            {/* Cae cuando el impreso entra en pantalla (initCuenta). Va arriba a la
+                 izquierda para no pisar la cifra, que llega a 1.040.000 € */}
+            <span class="stamp" data-c-stamp style="--stamp-rot:-8deg; --stamp-size:clamp(15px,1.6vw,21px); left:0; top:12px" {...ta(t.sello)}>{t.sello.es}</span>
+          </div>
+        </div>
+
+        <div class="border-t border-ink px-5 py-5 sm:px-7">
+          <p class="text-[14px] leading-[1.6] text-muted" {...ta(t.nota)}>{t.nota.es}</p>
+          <a
+            href="#contacto"
+            {...pre(t.prefill)}
+            data-track="cta-radiografia"
+            data-track-detail="cuenta"
+            class="btn btn-primary mt-5 w-full sm:w-auto"
+          >
+            <span {...ta(t.cta)}>{t.cta.es}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

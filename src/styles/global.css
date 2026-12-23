@@ -1,26 +1,38 @@
 @import "tailwindcss";
+@import "./prensa.css";
 
 /* ============================================================
    IMPULSO IA — sistema de diseño
-   Dirección: tech premium / vidrio. Oscuro, malla azul-cian de marca,
-   superficies de cristal, spotlight que sigue el cursor.
+   Dirección: PARTE DE TRABAJO. Papel, tinta y naranja de seguridad.
+   Rejilla, monoespaciada para cifras, filetes de 1px, esquinas vivas.
+
+   Lo que esta dirección no usa: degradados, cristal esmerilado, sombras
+   difusas de color, esquinas muy redondeadas ni azulejos de icono sobre cada
+   título. Son recursos de plantilla, y aquí todo tiene que parecer un impreso
+   de taller: el cliente de Impulso IA es un taller o una clínica.
    ============================================================ */
 
-/* ---------- Tipografías (self-hosted, sólo subsets latin) ---------- */
+/* ---------- Tipografías (self-hosted, sólo subsets latin) ----------
+   Archivo lo hace todo: variable 400-800, un archivo por subset. La
+   display y el cuerpo son la misma familia a distinto peso, que es
+   justo lo que hace un impreso técnico. Plex Mono queda para cifras,
+   rótulos de campo y precios. */
 
 @font-face {
-  font-family: "Instrument Serif";
+  font-family: "Archivo";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 400 800;
   font-display: swap;
-  src: url("/fonts/instrument.woff2") format("woff2");
+  src: url("/fonts/archivo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Instrument Serif";
-  font-style: italic;
-  font-weight: 400;
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 400 800;
   font-display: swap;
-  src: url("/fonts/instrument-italic.woff2") format("woff2");
+  src: url("/fonts/archivo-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
   font-family: "IBM Plex Mono";
@@ -30,59 +42,45 @@
   src: url("/fonts/plexmono.woff2") format("woff2");
 }
 
-/* Schibsted Grotesk es variable: un archivo cubre 400–700 */
-@font-face {
-  font-family: "Schibsted Grotesk";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/fonts/schibsted-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Schibsted Grotesk";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/fonts/schibsted-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
 /* ---------- Tokens ---------- */
 
-/* Paleta de marca segun 05-MARCA/identidad.md:
-   azul #3B82F6 + cian #06D6F5 sobre marino #080B14.
-   El verde #22C55E es SOLO color de estado "exito" — no decorativo. */
+/* Paleta «parte de trabajo». Todos los pares de color de aquí están
+   comprobados a 4,5:1 o mejor sobre su fondo, también los rótulos de
+   11 px, que es donde fallaba la paleta anterior. */
 
 @theme {
-  --color-void: #04060e;
-  --color-bg: #080b14;
-  --color-bg2: #0b1020;
-  --color-ink: #edf1fb;
-  --color-dim: #c2cbe2;
-  --color-muted: #8793b0;
-  --color-accent: #3b82f6;
-  --color-accent2: #06d6f5;
-  --color-accent3: #22c55e;
+  --color-void: #0b0a07;
+  --color-bg: #f2efe8;        /* papel */
+  --color-bg2: #ede9e0;       /* papel sombreado, para bandas */
+  --color-card: #fbf9f4;      /* ficha, un punto más clara que el papel */
+  --color-ink: #16140f;       /* tinta */
+  --color-dim: #4d4738;       /* texto secundario sobre papel */
+  --color-muted: #6b6456;     /* rótulos pequeños: 4,67:1 sobre papel */
+  --color-accent: #c23a09;    /* naranja de seguridad, 5:1 sobre papel */
+  --color-accent2: #ff5a1f;   /* el mismo naranja, pero SOLO sobre tinta */
+  --color-accent3: #1b7a3e;   /* verde de éxito, legible sobre papel */
 
-  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
-  --font-sans: "Schibsted Grotesk", system-ui, -apple-system, sans-serif;
+  --font-display: "Archivo", system-ui, -apple-system, sans-serif;
+  --font-sans: "Archivo", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
-  --surface: rgb(255 255 255 / 0.038);
-  --surface-2: rgb(255 255 255 / 0.065);
-  --edge: rgb(255 255 255 / 0.09);
-  --edge-lit: rgb(255 255 255 / 0.22);
-  --shadow-deep: 0 30px 80px -20px rgb(2 4 10 / 0.8);
-  /* Degradado de marca: azul → cian. Se usa en titulares, botones y cifras. */
-  --brand-grad: linear-gradient(105deg, #3b82f6 0%, #06d6f5 100%);
-  --color-warn: #f5a524;
-  --logo-a: #edf1fb;
-  --logo-b1: #06d6f5;
-  --logo-b2: #3b82f6;
-  --logo-bg: #080b14;
+  --surface: #fbf9f4;
+  --surface-2: #ede9e0;
+  --edge: #d5cebf;            /* filete normal */
+  --edge-lit: #16140f;        /* filete marcado: tinta llena */
+  /* La profundidad se consigue con un desplazamiento sólido, como la
+     sombra de una ficha sobre una mesa. Nunca con un difuminado de color. */
+  --shadow-deep: 8px 8px 0 #e3ddcd;
+  /* Queda por compatibilidad: cualquier regla vieja que pidiera el
+     degradado de marca recibe ahora el naranja plano. */
+  --brand-grad: #c23a09;
+  --color-warn: #a35a00;
+  --logo-a: #16140f;
+  --logo-b1: #c23a09;
+  --logo-b2: #16140f;
+  --logo-bg: #f2efe8;
 }
 
 /* ---------- Base ----------
@@ -94,7 +92,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-padding-top: 86px;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -108,15 +106,15 @@ body {
   overflow-x: clip;
 }
 
-::selection { background: rgb(59 130 246 / 0.3); }
+::selection { background: #f7c9b4; color: #16140f; }
 
-h1, h2, h3, h4 { font-weight: 400; text-wrap: balance; margin: 0; }
+h1, h2, h3, h4 { font-weight: 600; text-wrap: balance; margin: 0; }
 p { text-wrap: pretty; margin: 0; }
 
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 0;
 }
 
 .skip-link {
@@ -125,9 +123,8 @@ p { text-wrap: pretty; margin: 0; }
   top: 12px;
   z-index: 200;
   padding: 12px 20px;
-  border-radius: 999px;
   background: var(--color-ink);
-  color: var(--color-bg);
+  color: #f2efe8;
   font-weight: 600;
 }
 .skip-link:focus { left: 16px; }
@@ -140,174 +137,130 @@ p { text-wrap: pretty; margin: 0; }
 
 @layer components {
 
-/* ---------- Fondo: malla aurora + grano ---------- */
+/* ---------- Fondo ----------
+   La dirección anterior tenía tres manchas de color difuminadas que se
+   movían solas («aurora»). Aquí el fondo es papel y no se mueve: el
+   elemento se conserva para no tocar todas las plantillas, pero ya no
+   pinta nada más que el papel. */
 
 .aurora {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  overflow: hidden;
   background: var(--color-bg);
 }
 
 .aurora::before,
-.aurora::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(90px);
-  will-change: transform;
-}
+.aurora::after { content: none; }
+.aurora-glow { display: none; }
 
-.aurora::before {
-  width: 78vw;
-  height: 78vw;
-  top: -18vw;
-  left: -20vw;
-  background: radial-gradient(circle, rgb(59 130 246 / 0.55), transparent 66%);
-  animation: drift-a 26s ease-in-out infinite alternate;
-}
-
-.aurora::after {
-  width: 66vw;
-  height: 66vw;
-  top: -4vw;
-  right: -16vw;
-  background: radial-gradient(circle, rgb(6 214 245 / 0.34), transparent 66%);
-  animation: drift-b 32s ease-in-out infinite alternate;
-}
-
-.aurora-glow {
-  position: absolute;
-  width: 62vw;
-  height: 62vw;
-  bottom: -22vw;
-  left: 20vw;
-  border-radius: 50%;
-  filter: blur(100px);
-  background: radial-gradient(circle, rgb(59 130 246 / 0.3), transparent 68%);
-  animation: drift-c 38s ease-in-out infinite alternate;
-}
-
-@keyframes drift-a {
-  to { transform: translate3d(9vw, 6vw, 0) scale(1.14); }
-}
-@keyframes drift-b {
-  to { transform: translate3d(-11vw, 9vw, 0) scale(1.1); }
-}
-@keyframes drift-c {
-  to { transform: translate3d(7vw, -8vw, 0) scale(1.18); }
-}
-
+/* Grano de papel. Va en multiply para que oscurezca, no que ilumine. */
 .grain {
   position: fixed;
   inset: 0;
   z-index: 3;
   pointer-events: none;
-  opacity: 0.05;
-  mix-blend-mode: overlay;
+  opacity: 0.045;
+  mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Rejilla técnica muy tenue, da sensación de plano de ingeniería */
+/* Rejilla del impreso. Ahora se ve de verdad: son filetes de tinta muy
+   diluida, no un brillo. */
 .gridlines {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.35;
   background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.028) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.028) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 30%, transparent 75%);
+    linear-gradient(to right, rgb(22 20 15 / 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(22 20 15 / 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
 }
 
-/* ---------- Cristal ---------- */
+/* ---------- Banda de tinta ----------
+   La cabecera, el pie y los cierres van sobre tinta llena: es la misma
+   banda oscura que llevan arriba los documentos en papel (norma H8), así
+   que web e informe hablan el mismo idioma. */
+
+.band {
+  background: var(--color-ink);
+  color: #f2efe8;
+}
+.band .text-muted { color: #a39b8a; }
+.band .text-dim { color: #d7d1c4; }
+.band .text-accent { color: var(--color-accent2); }
+.band .text-ink { color: #f2efe8; }
+
+/* ---------- Ficha ----------
+   Lo que antes era `.glass` (cristal esmerilado). Ahora es una ficha de
+   papel: borde de tinta, esquina viva y sombra sólida desplazada.
+   El nombre se conserva porque lo usan todas las plantillas. */
 
 .glass {
   position: relative;
   background: var(--surface);
-  backdrop-filter: blur(20px) saturate(1.4);
-  -webkit-backdrop-filter: blur(20px) saturate(1.4);
   border: 1px solid var(--edge);
-  border-radius: 20px;
+  border-radius: 0;
 }
 
-/* Filete superior iluminado: el borde de cristal */
-.glass::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(180deg, var(--edge-lit), rgb(255 255 255 / 0) 45%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  pointer-events: none;
+.glass::after { content: none; }
+
+/* La ficha destacada lleva el borde de tinta entero y su sombra */
+.glass-strong {
+  border-color: var(--color-ink);
+  box-shadow: var(--shadow-deep);
 }
 
-/* Spotlight que sigue al cursor (--mx/--my los fija app.js) */
-.spot::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  background: radial-gradient(
-    340px circle at var(--mx, 50%) var(--my, 50%),
-    rgb(59 130 246 / 0.16),
-    transparent 62%
-  );
-  pointer-events: none;
-  z-index: 0;
-}
-.spot:hover::before { opacity: 1; }
+/* El foco que seguía al cursor se retira: era puro adorno de cristal. */
+.spot::before { content: none; }
 .spot > * { position: relative; z-index: 1; }
 
-.lift { transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.35s ease; }
-.lift:hover { transform: translateY(-4px); border-color: rgb(59 130 246 / 0.4); }
+/* Al pasar por encima no levita: se marca el filete, como al repasar
+   una línea de un parte con el dedo. */
+.lift { transition: border-color 0.2s ease, background 0.2s ease; }
+.lift:hover { border-color: var(--color-ink); background: var(--color-card); }
 
 /* ---------- Tipografía de marca ---------- */
 
 .display {
   font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 1.06;
-  letter-spacing: -0.015em;
-  /* Sin esto, los descendentes (g, p, y) chocan con el texto siguiente */
-  padding-bottom: 0.06em;
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  padding-bottom: 0.04em;
 }
 
+/* Antes pintaba el degradado azul-cian en cursiva. Ahora es naranja
+   plano y derecho: el acento sigue estando, el tell desaparece. */
 .gradtext {
-  background: var(--brand-grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  font-style: italic;
+  color: var(--color-accent);
+  font-style: normal;
 }
+.band .gradtext { color: var(--color-accent2); }
 
 .eyebrow {
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.14em;
+  font-size: 11.5px;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-muted);
   display: inline-flex;
   align-items: center;
   gap: 10px;
 }
+.band .eyebrow { color: #a39b8a; }
+
 /* El filete del antetítulo se dibuja cuando la sección entra en pantalla */
 .eyebrow::before {
   content: "";
-  width: 24px;
+  width: 26px;
   height: 1px;
   background: currentColor;
-  opacity: 0.6;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s;
@@ -317,15 +270,29 @@ p { text-wrap: pretty; margin: 0; }
   transform: scaleX(1);
 }
 
+/* Rótulo de campo: lo que va encima de un dato en un impreso */
+.campo {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
 /* ---------- Titular del hero: cada línea sube tras una máscara ---------- */
 
 .line-mask {
   display: block;
   overflow: hidden;
-  /* Sin esto la máscara recorta los descendentes (g, j, p) */
-  padding-bottom: 0.14em;
-  margin-bottom: -0.14em;
+  /* Sin esto la máscara recorta los descendentes (g, j, p) y, por arriba, la
+     tilde de la Ñ mayúscula */
+  padding-block: 0.18em 0.14em;
+  margin-top: -0.18em;
 }
+/* Los margenes negativos vecinos no se suman: se queda el mayor. Por eso el de
+   la segunda linea descuenta los dos rellenos. */
+.line-mask + .line-mask { margin-top: -0.32em; }
+.line-mask:last-child { margin-bottom: -0.14em; }
 
 .line-in {
   display: block;
@@ -342,38 +309,17 @@ p { text-wrap: pretty; margin: 0; }
   }
 }
 
-/* ---------- Anillo animado del plan destacado ---------- */
-
-@property --ring-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
+/* ---------- Plan destacado ----------
+   Era un anillo de degradado girando sin parar. Ahora es lo que haría un
+   impreso: el borde en tinta llena, quieto. */
 
 .glow-ring {
   position: absolute;
   inset: -1px;
-  border-radius: inherit;
-  padding: 1.5px;
+  border: 2px solid var(--color-ink);
   pointer-events: none;
   z-index: 1;
-  background: conic-gradient(
-    from var(--ring-angle),
-    transparent 0deg,
-    var(--color-accent2) 50deg,
-    var(--color-accent) 110deg,
-    transparent 170deg,
-    transparent 360deg
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  animation: ring-spin 7s linear infinite;
-}
-
-@keyframes ring-spin {
-  to { --ring-angle: 360deg; }
+  animation: none;
 }
 
 /* ---------- Botones ---------- */
@@ -383,70 +329,55 @@ p { text-wrap: pretty; margin: 0; }
   align-items: center;
   justify-content: center;
   gap: 9px;
-  border-radius: 999px;
+  border-radius: 0;
   font-weight: 600;
   font-size: 15px;
   text-decoration: none;
   cursor: pointer;
   border: 1px solid transparent;
-  padding: 15px 26px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+  padding: 16px 26px;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
 .btn-primary {
-  position: relative;
-  overflow: hidden;
-  color: #04121c;
-  background: linear-gradient(100deg, var(--color-accent) 0%, var(--color-accent2) 100%);
-  box-shadow: 0 14px 34px -8px rgb(59 130 246 / 0.55);
+  color: #fff6ee;
+  background: var(--color-accent);
+  border-color: var(--color-accent);
 }
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 22px 46px -8px rgb(6 214 245 / 0.6);
-}
+.btn-primary:hover { background: #9c2e06; border-color: #9c2e06; }
+.btn-primary::after { content: none; }
 
-/* Brillo que barre el botón */
-.btn-primary::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.45) 50%, transparent 80%);
-  transform: translateX(-120%);
-  animation: shimmer 5s ease-in-out infinite;
+.band .btn-primary {
+  background: var(--color-accent2);
+  border-color: var(--color-accent2);
+  color: var(--color-ink);
 }
-@keyframes shimmer {
-  0%, 65% { transform: translateX(-120%); }
-  100% { transform: translateX(120%); }
-}
+.band .btn-primary:hover { background: #ff7a45; border-color: #ff7a45; }
 
 .btn-ghost {
   color: var(--color-ink);
-  border-color: var(--edge-lit);
-  background: rgb(255 255 255 / 0.03);
-  backdrop-filter: blur(10px);
+  border-color: var(--color-ink);
+  background: transparent;
 }
-.btn-ghost:hover {
-  background: rgb(255 255 255 / 0.09);
-  border-color: rgb(255 255 255 / 0.36);
-  transform: translateY(-2px);
-}
+.btn-ghost:hover { background: var(--color-ink); color: #f2efe8; }
+
+.band .btn-ghost { color: #f2efe8; border-color: #6b6456; }
+.band .btn-ghost:hover { background: #f2efe8; color: var(--color-ink); }
 
 /* ---------- Enlaces de navegación ---------- */
 
-.nav-link {
-  position: relative;
-}
+.nav-link { position: relative; }
 .nav-link::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
   bottom: -6px;
-  height: 1px;
-  background: var(--brand-grad);
+  height: 2px;
+  background: var(--color-accent2);
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .nav-link:hover::after {
   transform: scaleX(1);
@@ -457,8 +388,8 @@ p { text-wrap: pretty; margin: 0; }
 
 .reveal {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.75s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: translateY(18px);
+  transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
   transition-delay: var(--d, 0ms);
 }
 .reveal.in { opacity: 1; transform: none; }
@@ -467,13 +398,13 @@ p { text-wrap: pretty; margin: 0; }
 
 .marquee {
   overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
 }
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee 34s linear infinite;
+  animation: marquee 38s linear infinite;
 }
 /* Se detiene al pasar el ratón, para poder leerlo */
 .marquee:hover .marquee-track {
@@ -483,30 +414,31 @@ p { text-wrap: pretty; margin: 0; }
   to { transform: translateX(-50%); }
 }
 
-/* ---------- Formulario ---------- */
+/* ---------- Formulario ----------
+   Campos de impreso: filete fino, esquina viva y el foco subrayado en
+   naranja, como si se repasara el campo con el bolígrafo. */
 
 .field {
   width: 100%;
-  padding: 13px 16px;
-  border-radius: 12px;
+  padding: 13px 14px;
+  border-radius: 0;
   border: 1px solid var(--edge);
-  background: rgb(255 255 255 / 0.035);
+  background: var(--color-card);
   color: var(--color-ink);
   font-family: inherit;
   font-size: 15px;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
-.field::placeholder { color: rgb(135 147 176 / 0.65); }
+.field::placeholder { color: #8d8676; }
 .field:focus {
   border-color: var(--color-accent);
-  background: rgb(255 255 255 / 0.055);
-  box-shadow: 0 0 0 3px rgb(59 130 246 / 0.16);
+  box-shadow: inset 0 -2px 0 var(--color-accent);
 }
 .field-label {
   font-family: var(--font-mono);
-  font-size: 11.5px;
-  letter-spacing: 0.09em;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--color-muted);
 }
@@ -515,7 +447,7 @@ p { text-wrap: pretty; margin: 0; }
 
 details > summary { list-style: none; cursor: pointer; }
 details > summary::-webkit-details-marker { display: none; }
-.faq-icon { transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.faq-icon { transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1); }
 details[open] .faq-icon { transform: rotate(45deg); }
 
 /* ---------- Boton flotante al formulario ---------- */
@@ -526,11 +458,11 @@ details[open] .faq-icon { transform: rotate(45deg); }
   bottom: clamp(14px, 3.5vw, 30px);
   z-index: 70;
   opacity: 0;
-  transform: translateY(14px) scale(0.94);
+  transform: translateY(14px);
   pointer-events: none;
   transition:
-    opacity 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+    opacity 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .fab.show {
@@ -539,16 +471,9 @@ details[open] .faq-icon { transform: rotate(45deg); }
   pointer-events: auto;
 }
 
-/* Halo suave que lo despega del fondo sin necesitar sombra dura */
-.fab::before {
-  content: "";
-  position: absolute;
-  inset: -14px;
-  border-radius: 999px;
-  z-index: -1;
-  background: radial-gradient(closest-side, rgb(6 214 245 / 0.3), transparent 75%);
-  filter: blur(10px);
-}
+/* El halo difuminado se retira: lo que despega el botón del fondo es la
+   sombra sólida, igual que en las fichas. */
+.fab::before { content: none; }
 
 /* ---------- Barra de progreso ---------- */
 
@@ -556,10 +481,10 @@ details[open] .faq-icon { transform: rotate(45deg); }
   position: fixed;
   top: 0;
   left: 0;
-  height: 2px;
+  height: 3px;
   width: 0;
   z-index: 80;
-  background: linear-gradient(90deg, var(--color-accent), var(--color-accent2));
+  background: var(--color-accent);
 }
 
 } /* fin @layer components */
@@ -569,14 +494,7 @@ details[open] .faq-icon { transform: rotate(45deg); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .aurora::before,
-  .aurora::after,
-  .aurora-glow,
-  .marquee-track,
-  .btn-primary::after,
-  .glow-ring {
-    animation: none !important;
-  }
+  .marquee-track { animation: none !important; }
   .reveal { opacity: 1; transform: none; transition: none; }
   /* El titular debe verse igualmente: sin animación, pero visible */
   .line-in { animation: none; transform: none; opacity: 1; }
@@ -585,3 +503,308 @@ details[open] .faq-icon { transform: rotate(45deg); }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =====================================================================
+   TINTA — la capa de efectos.
+
+   Regla única: todo lo que se mueve aquí se mueve como se movería sobre
+   papel. Se escribe, se sella, se marca con rotulador, se levanta una
+   hoja, se pulsa un botón de verdad. Nada brilla, nada flota, nada se
+   difumina: eso sería volver a la web anterior.
+   ===================================================================== */
+
+/* ---------- Sello de caucho ---------- */
+.stamp {
+  position: absolute;
+  z-index: 3;
+  display: inline-block;
+  padding: 0.42em 0.72em;
+  border: 3px solid var(--color-accent);
+  outline: 1px solid var(--color-accent);
+  outline-offset: 3px;
+  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--stamp-size, clamp(18px, 2.2vw, 27px));
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  opacity: 0;
+  transform: rotate(var(--stamp-rot, -9deg)) scale(1.7);
+  /* Hasta que cae no existe: a escala 1,7 su caja, aunque invisible, sacaba
+     scroll horizontal en móvil (sobresalía 7-18 px por la derecha). */
+  display: none;
+}
+.stamp.slam {
+  display: inline-block;
+  animation: slam 0.46s cubic-bezier(0.2, 1.3, 0.3, 1) forwards;
+}
+@keyframes slam {
+  0%   { opacity: 0; transform: rotate(var(--stamp-rot, -9deg)) scale(1.7); }
+  50%  { opacity: 1; transform: rotate(var(--stamp-rot, -9deg)) scale(0.93); }
+  72%  { transform: rotate(var(--stamp-rot, -9deg)) scale(1.035); }
+  100% { opacity: 1; transform: rotate(var(--stamp-rot, -9deg)) scale(1); }
+}
+/* Sobre tinta el sello es naranja vivo y no multiplica (no habría nada que multiplicar) */
+.band .stamp, .desk .stamp { color: #ff5a1f; border-color: #ff5a1f; outline-color: #ff5a1f; mix-blend-mode: normal; }
+.desk .glass .stamp { color: var(--color-accent); border-color: var(--color-accent); outline-color: var(--color-accent); mix-blend-mode: multiply; }
+
+/* El papel se sacude cuando cae el sello */
+.shook { animation: shake 0.34s ease-out; }
+@keyframes shake {
+  0%   { transform: translate(0, 0); }
+  28%  { transform: translate(1px, 2px); }
+  58%  { transform: translate(-1px, 1px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ---------- Máquina de escribir ---------- */
+.typing::after {
+  content: "▌";
+  margin-left: 1px;
+  color: var(--color-accent);
+  animation: blink 0.85s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- Rotulador: la frase acentuada se descubre de izquierda a derecha,
+   como si alguien pasara un marcador por encima. Solo con JS cargado: sin él
+   el texto se ve entero. ---------- */
+/* Chrome recorta una frase en linea por su PRIMER fragmento: si la frase salta
+   de linea, la segunda desaparece. Por eso el recorte en linea solo se usa en
+   el titular del hero (cada linea va en su propia mascara) y en el resto se
+   recorta el bloque entero (h2, div, enlace), que es un rectangulo de verdad. */
+.js .line-in > .gradtext {
+  clip-path: inset(-0.2em 100% -0.2em 0);
+  transition: clip-path 0.95s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: var(--ink-d, 0ms);
+}
+.js .line-in > .gradtext.ink-in { clip-path: inset(-0.2em -0.1em -0.2em 0); }
+.js .ink-block { clip-path: inset(-0.15em 100% -0.15em 0); }
+.js .ink-block.ink-in {
+  clip-path: inset(-0.15em -0.1em -0.15em 0);
+  /* Se repiten opacidad y transform para no cortar en seco el .reveal que
+     pueda estar aun en marcha sobre el mismo elemento */
+  transition: clip-path 0.95s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ---------- Numeral de sección: el número del parte, enorme y en hueco,
+   detrás del contenido, que se desplaza un poco más despacio que la página ---------- */
+.has-secnum { isolation: isolate; }
+.secnum-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.secnum {
+  position: absolute;
+  top: 10px;
+  right: clamp(6px, 3vw, 44px);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(150px, 23vw, 340px);
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(22 20 15 / 0.13);
+  user-select: none;
+  will-change: transform;
+}
+
+/* ---------- Odómetro: cada cifra es un rodillo que gira hasta su número ---------- */
+.odo {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  /* Con overflow oculto la caja se apoya en su borde inferior, no en la linea
+     de base, y las cifras quedaban mas altas que el % o la s de al lado */
+  vertical-align: -0.166em;
+  line-height: 1em;
+}
+.odo-strip {
+  display: block;
+  transition: transform var(--odo-t, 1.25s) cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--odo-d, 0ms);
+}
+.odo-strip > span { display: block; height: 1em; line-height: 1em; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------- La hoja se levanta de la mesa al pasar por encima ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .lift:not(.reveal), .lift.in {
+    transition: border-color 0.2s ease, background 0.2s ease,
+      transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: 0ms;
+  }
+  .lift:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 7px 7px 0 #d9d2c2;
+  }
+}
+
+/* ---------- Botón de verdad: tiene grosor y se hunde al pulsarlo ---------- */
+.btn-primary {
+  box-shadow: 4px 4px 0 var(--color-ink);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.btn-primary:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--color-ink); }
+.btn-primary:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--color-ink); }
+.band .btn-primary { box-shadow: 4px 4px 0 #f2efe8; }
+.band .btn-primary:hover { box-shadow: 5px 5px 0 #f2efe8; }
+.band .btn-primary:active { box-shadow: 0 0 0 #f2efe8; }
+.fab.btn-primary { box-shadow: 4px 4px 0 var(--color-ink); }
+
+/* ---------- Menú: el subrayado se traza de izquierda a derecha ---------- */
+.nav-link { position: relative; }
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -5px;
+  height: 2px;
+  background: var(--color-ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.nav-link:hover::after { transform: scaleX(1); }
+
+/* ---------- Línea de perforación: «cortar por aquí» ---------- */
+.perf {
+  position: relative;
+  height: 0;
+  border-top: 2px dashed #cfc7b5;
+}
+.perf::before {
+  content: "✂\FE0E";
+  position: absolute;
+  left: -4px;
+  top: -13px;
+  padding: 0 5px;
+  font-size: 19px;
+  line-height: 1;
+  color: var(--color-muted);
+  background: var(--color-bg);
+}
+
+/* ---------- Marcas de corte en las esquinas de las fichas ---------- */
+.crops::before, .crops::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+.crops::before { top: -11px; left: -11px; border-top: 1px solid var(--color-ink); border-left: 1px solid var(--color-ink); }
+.crops::after { bottom: -11px; right: -11px; border-bottom: 1px solid var(--color-ink); border-right: 1px solid var(--color-ink); }
+
+/* ---------- La mesa de tinta: la sección de contacto es la mesa, y el
+   formulario una hoja encima con la sombra naranja ---------- */
+.desk .glass { transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.26s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.desk form.glass { box-shadow: 10px 10px 0 var(--color-accent); }
+.desk form.glass:focus-within { transform: translate(-4px, -4px); box-shadow: 14px 14px 0 var(--color-accent); }
+/* Dentro de la hoja todo vuelve a ser tinta sobre papel, aunque la sección sea oscura */
+.desk .glass { color: var(--color-ink); }
+.desk .glass .text-muted { color: var(--color-muted); }
+.desk .glass .text-accent { color: var(--color-accent); }
+.desk .glass .btn-ghost { color: var(--color-ink); border-color: var(--color-ink); box-shadow: none; }
+.desk .glass .btn-ghost:hover { background: var(--color-ink); color: #f2efe8; }
+.desk .glass .btn-primary { background: var(--color-accent); border-color: var(--color-accent); color: #fff6ee; box-shadow: 4px 4px 0 var(--color-ink); }
+.desk .glass .btn-primary:hover { background: #9c2e06; border-color: #9c2e06; box-shadow: 5px 5px 0 var(--color-ink); }
+.desk .glass .btn-primary:active { box-shadow: 0 0 0 var(--color-ink); }
+.desk .display { color: #f2efe8; }
+.desk .glass .display { color: var(--color-ink); }
+
+/* Los ticks verdes de los avales, sobre la mesa oscura, en un verde que se vea */
+.desk .text-accent3 { color: #5bd98a; }
+
+/* ---------- Tick que se dibuja a mano ---------- */
+.tick { display: block; width: 12px; height: 12px; }
+.tick path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  stroke-dasharray: 16;
+  stroke-dashoffset: 16;
+  transition: stroke-dashoffset 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.on .tick path { stroke-dashoffset: 0; }
+
+/* ---------- Deslizadores de la cuenta: una regla de tinta con un tope naranja ---------- */
+.rango {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--color-ink);
+  outline: none;
+  cursor: pointer;
+}
+.rango::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--color-ink);
+  border-radius: 0;
+  background: var(--color-accent);
+  cursor: grab;
+  transition: transform 0.12s ease;
+}
+.rango::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-ink);
+  border-radius: 0;
+  background: var(--color-accent);
+  cursor: grab;
+}
+.rango:active::-webkit-slider-thumb { cursor: grabbing; transform: scale(1.12); }
+.rango:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+.rango:focus-visible::-moz-range-thumb { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+
+/* ---------- Sin movimiento: todo en su estado final, nada se mueve ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .js .line-in > .gradtext, .js .ink-block { clip-path: none; transition: none; }
+  .stamp.slam { animation: none; opacity: 1; transform: rotate(var(--stamp-rot, -9deg)); }
+  .shook { animation: none; }
+  .typing::after { content: none; animation: none; }
+  .odo-strip { transition: none; }
+  .secnum { transform: none !important; }
+  .lift:hover, .btn-primary:hover, .btn-primary:active, .desk form.glass:focus-within { transform: none; }
+}
+
+/* ---------- Colores sobre banda de tinta ----------
+   Estas reglas existian dentro de @layer components y NO hacian nada: las
+   utilidades de Tailwind (text-ink, text-muted...) van en una capa posterior y,
+   entre capas, la posterior gana aunque tenga menos especificidad. Aqui fuera
+   de toda capa si mandan. */
+.band .text-muted, .desk .text-muted { color: #a39b8a; }
+.band .text-dim, .desk .text-dim { color: #d7d1c4; }
+.band .text-accent, .desk .text-accent { color: #ff5a1f; }
+.band .text-ink, .desk .text-ink { color: #f2efe8; }
+.band .gradtext, .desk .gradtext { color: #ff5a1f; }
+.band .eyebrow, .desk .eyebrow { color: #a39b8a; }
+/* ...y dentro de una hoja de papel puesta sobre la mesa, todo vuelve a tinta */
+.desk .glass .text-muted { color: var(--color-muted); }
+.desk .glass .text-dim { color: var(--color-dim); }
+.desk .glass .text-accent { color: var(--color-accent); }
+.desk .glass .text-ink { color: var(--color-ink); }
+.desk .glass .gradtext { color: var(--color-accent); }
+
+/* ---------- Papeles que reciben sello ----------
+   El sello entra a escala 1,7 y, durante el medio segundo de la caída, su caja
+   sobresale del papel: en un móvil eso es scroll horizontal. El papel lo recorta,
+   como recortaría un sello que cae en el borde. La sombra dura de cada papel es
+   suya y no se recorta. */
+[data-hero-paper] > .glass, [data-chip-paper], [data-c-paper], [data-contact-form] { overflow: hidden; }
